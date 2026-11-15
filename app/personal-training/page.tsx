@@ -177,8 +177,6 @@ const exercises = {
     video: "https://www.youtube.com/watch?v=GbSC02oU3To",
   },
 
-  // ── Monday · Chest + Shoulders ──
-
   // ── Monday · Chest, Shoulders, Triceps + Light Legs ──
   inclineChestPress: {
     name: "Low-Incline Dumbbell Press",
@@ -188,18 +186,18 @@ const exercises = {
     machine: "Dumbbell + Adjustable Bench",
     setup: "Set the bench to a low 15–30° incline. Pin the shoulder blades into the pad, chest puffed, elbows tucked to roughly 45–60° rather than flared into a T",
     sets: 3,
-    reps: "6–8",
-    intensity: "RIR 1–3",
+    reps: "6–10",
+    intensity: "RIR 1–2",
     tempo: "Control the lowering phase of every rep, then drive up strongly",
-    rest: "2–3 min",
+    rest: "3–5 min",
     cues: [
-      "The priority lift of the week — upper chest leads this program",
+      "Priority upper-chest work for the week",
       "Keep the incline low so it stays a chest press, not a shoulder press",
-      "Control the descent on every single rep",
-      "Leave 1–3 reps in reserve; no forced reps here"
+      "No sharp elbow pain — reduce load or swap the movement if needed",
+      "Leave 1–2 reps in reserve on every set"
     ],
     muscle: "Chest" as Muscle,
-    weight: "20–22 KG / dumbbell",
+    weight: "25 KG / hand",
     video: "https://www.youtube.com/watch?v=U_N0Pjohh9I",
   },
   pecDeck: {
@@ -212,13 +210,13 @@ const exercises = {
     setup: "Seat set so the handles sit at mid-chest height. Shoulder blades back and down, a fixed slight elbow bend held all set",
     sets: 2,
     reps: "10–15",
-    intensity: "RIR 1–2",
+    intensity: "RIR 0–2",
     tempo: "Squeeze the handles together, hold the contraction a beat, open slowly into a deep stretch",
-    rest: "60–120 sec",
+    rest: "90–120 sec",
     cues: [
-      "Isolation after the heavy press — stretch and squeeze, not load",
+      "Chest stress without taking the press into pain",
       "Elbow angle stays fixed; this is a fly, not a press",
-      "Stop with 1–2 reps left, not at failure",
+      "Stay 0–2 reps shy of failure",
       "Log the load you settle on"
     ],
     muscle: "Chest" as Muscle,
@@ -234,11 +232,11 @@ const exercises = {
     setup: "Chest against the pad, feet planted. Arms reach to full stretch at the front of each rep without the torso swinging forward",
     sets: 2,
     reps: "8–12",
-    intensity: "RIR 1–3",
+    intensity: "RIR 1–2",
     tempo: "Row with the elbows, hold the squeeze a beat, return under control to a full stretch",
-    rest: "2 min",
+    rest: "2–3 min",
     cues: [
-      "Back's first of three weekly exposures — Friday carries the heavy work",
+      "Back support work without beating up the recovery budget",
       "Controlled range of motion; never use momentum to move the weight",
       "Bring the elbows back, keep the torso stable",
       "Start conservative and log the load"
@@ -255,40 +253,40 @@ const exercises = {
     altMachine: "Cable Lateral Raise",
     setup: "Stand tall, dumbbells at your sides, a slight fixed bend in the elbows. Shoulders stay down — no shrugging into the traps",
     sets: 2,
-    reps: "12–15",
-    intensity: "RIR 1–2",
+    reps: "12–20",
+    intensity: "RIR 0–2",
     tempo: "Raise to shoulder height, pause briefly at the top, lower under control",
-    rest: "60–90 sec",
+    rest: "90 sec",
     cues: [
       "Lateral delts are a priority — this is what builds shoulder width",
       "No swinging the torso and no excessive shrugging",
       "Lead with the elbows, pinkies slightly high",
-      "Lighter than you think; the reps should be the hard part"
+      "The reps should be the hard part"
     ],
     muscle: "Shoulders" as Muscle,
     video: "https://www.youtube.com/watch?v=Kl3LEzQ5Zqs",
   },
   tricepsPressMachine: {
-    name: "Triceps Press Machine",
+    name: "Overhead Cable Triceps Extension",
     img: "tricepsPressMachine",
     target: "Triceps",
     secondaryMuscles: [],
-    machine: "Triceps Press / Extension Machine",
-    altMachine: "Cable Triceps Pushdown",
-    setup: "Seat set so the elbows line up with the machine's pivot and stay pinned through the whole set",
+    machine: "Cable Machine",
+    altMachine: "Triceps Pressdown",
+    setup: "Set the cable high enough to keep the elbows tracking comfortably and allow a full extension overhead without discomfort",
     sets: 2,
-    reps: "8–12",
-    intensity: "RIR 1–2",
-    tempo: "Press out hard, return under control to a full stretch",
-    rest: "60–120 sec",
+    reps: "10–15",
+    intensity: "RIR 0–2",
+    tempo: "Extend hard, return under control to a full stretch",
+    rest: "90–120 sec",
     cues: [
-      "The week's only direct triceps work — pressing covers the rest",
-      "Elbows stay fixed; nothing moves but the forearms",
-      "Full range beats heavy partials",
-      "Log the load so Monday-to-Monday progress is comparable"
+      "Direct triceps work with a safer elbow-friendly angle",
+      "Keep the elbows stable and avoid flaring the shoulders",
+      "Full extension is the goal, not sloppy reps",
+      "This is about effective tension, not loading the stack"
     ],
     muscle: "Triceps" as Muscle,
-    video: "https://www.youtube.com/watch?v=j4XSuFLiZ6I",
+    video: "https://www.youtube.com/watch?v=YdB1HMCG2yc",
   },
   legPressMon: {
     name: "45-Degree Leg Press",
@@ -300,17 +298,17 @@ const exercises = {
     setup: "Feet mid-platform and shoulder-width. Pick a depth you can control without the lower back lifting off the pad",
     sets: 2,
     reps: "10–15",
-    intensity: "RIR 1–3",
+    intensity: "RIR 1–2",
     tempo: "Press out smoothly, lower under control — no bouncing at the bottom",
     rest: "2 min",
     cues: [
-      "Deliberately submaximal — Saturday is the main leg session",
-      "A second weekly quad stimulus, not a second leg day",
+      "This is a light leg stimulus ahead of Saturday's main leg day",
+      "Keep it controlled and stop before fatigue steals the weekend session",
       "Knees track over the toes, never caving inward",
-      "Keep well clear of failure; this should not cost you anything by Friday"
+      "A lighter leg press supports recovery, not ego"
     ],
     muscle: "Legs" as Muscle,
-    weight: "Submaximal — well under Saturday",
+    weight: "220–250 KG (trial range)",
     video: "https://www.youtube.com/watch?v=K5n2vg3oZa4",
   },
 
@@ -323,18 +321,18 @@ const exercises = {
     machine: "Dumbbell + Adjustable Bench",
     setup: "Same low 15–30° incline as Monday. Shoulder blades locked into the pad, chest puffed out",
     sets: 2,
-    reps: "8–10",
-    intensity: "RIR 1–3",
+    reps: "8–12",
+    intensity: "RIR 1–2",
     tempo: "Controlled lowering, strong press up",
     rest: "2–3 min",
     cues: [
       "Chest's second weekly exposure — quality stimulus, not a second heavy day",
-      "Slightly lighter than Monday to own the 8–10 range",
+      "Stay in the 8–12 range with good control",
       "Same depth and elbow path as Monday",
-      "Stop with 1–3 reps in reserve"
+      "Stop with 1–2 reps in reserve"
     ],
     muscle: "Chest" as Muscle,
-    weight: "18–20 KG / dumbbell",
+    weight: "20–22 KG / dumbbell",
     video: "https://www.youtube.com/watch?v=U_N0Pjohh9I",
   },
   seatedRowMachineWed: {
@@ -347,9 +345,9 @@ const exercises = {
     setup: "Chest against the pad, feet planted, full stretch at the front of every rep",
     sets: 3,
     reps: "8–12",
-    intensity: "RIR 1–3",
+    intensity: "RIR 1–2",
     tempo: "Row with the elbows, squeeze a beat, return under control to a full stretch",
-    rest: "2 min",
+    rest: "2–3 min",
     cues: [
       "Back thickness work — the main driver alongside Friday",
       "Controlled range of motion; no momentum",
@@ -369,7 +367,7 @@ const exercises = {
     setup: "Hips glued to the backrest. Press straight up without arching the lower back",
     sets: 2,
     reps: "6–10",
-    intensity: "RIR 1–3",
+    intensity: "RIR 1–2",
     tempo: "Press up cleanly, lower under control",
     rest: "2–3 min",
     cues: [
@@ -392,14 +390,14 @@ const exercises = {
     setup: "Sit upright with the backs of the arms flat on the pad, armpits into the top of it. Start every rep from a full stretch",
     sets: 2,
     reps: "8–12",
-    intensity: "RIR 1–2",
+    intensity: "RIR 0–2",
     tempo: "Curl with constant tension, squeeze at the top, lower under control to a full stretch",
-    rest: "60–120 sec",
+    rest: "90–120 sec",
     cues: [
-      "The week's only direct biceps work — pulling covers the rest",
+      "The week's direct biceps work",
       "Arms glued to the pad; the pad is what removes the cheating",
       "Full controlled range of motion on every rep",
-      "Add two sets of curls on Friday if arm growth becomes a priority"
+      "Keep the tempo slow enough to keep the tension honest"
     ],
     muscle: "Biceps" as Muscle,
     weight: "25–30 KG",
@@ -414,8 +412,8 @@ const exercises = {
     altMachine: "Cable Rear Delt Fly",
     setup: "Chest against the pad, handles at shoulder height, elbows high and slightly bent",
     sets: 2,
-    reps: "12–15",
-    intensity: "RIR 1–2",
+    reps: "12–20",
+    intensity: "RIR 0–2",
     tempo: "Sweep the elbows wide and back, squeeze a beat, return under control",
     rest: "60–90 sec",
     cues: [
@@ -429,7 +427,7 @@ const exercises = {
     video: "https://www.youtube.com/watch?v=dC7jhEk-29A",
   },
   legCurlWed: {
-    name: "Seated or Lying Leg Curl",
+    name: "Leg Curl Machine",
     img: "legCurl",
     target: "Hamstrings",
     secondaryMuscles: [],
@@ -439,16 +437,16 @@ const exercises = {
     reps: "10–15",
     intensity: "RIR 1–2",
     tempo: "Curl hard, squeeze at full contraction, control the return — never let the weight drop",
-    rest: "60–120 sec",
+    rest: "90–120 sec",
     cues: [
-      "Hamstrings' first of two weekly sessions; Saturday carries the heavier three",
+      "The first hamstring exposure of the week",
       "Control the return instead of letting the stack fall",
       "Feet flexed toward the shins",
       "Hips stay down; don't let the lower back lift off the pad"
     ],
     muscle: "Legs" as Muscle,
-    weight: "Lighter than Saturday",
-    note: "No seated or lying curl machine available? Substitute 45-degree back extensions, 2–3 × 10–15, as long as the movement is comfortable and technically clean.",
+    weight: "Based on RIR",
+    note: "Any standard leg curl machine is acceptable, including seated, lying, or standing variations. Leg extensions are not a substitute because they train quadriceps more than hamstrings.",
     video: "https://www.youtube.com/watch?v=Orxowest56U",
   },
 
@@ -463,12 +461,12 @@ const exercises = {
     altMachine: "Wide-Grip Lat Pulldown",
     setup: "Sit upright, thigh pad locked down. Neutral grip at roughly shoulder width, chest up before the first rep",
     sets: 3,
-    reps: "6–8",
-    intensity: "RIR 1–3",
+    reps: "6–10",
+    intensity: "RIR 1–2",
     tempo: "Drive the elbows down and back, return under control to a full overhead stretch",
-    rest: "2–3 min",
+    rest: "3–5 min",
     cues: [
-      "A controlled vertical pull — this is the lat builder of the week",
+      "Main vertical pull of the week",
       "Lead with the elbows, don't pull with the hands",
       "Full stretch at the top of every rep",
       "Coordinate the load with your trainer; don't take every heavy set to failure"
@@ -486,8 +484,8 @@ const exercises = {
     altMachine: "Seated Row Machine",
     setup: "Sit upright with a slight knee bend, chest tall, feet braced. Arms straighten fully at the front of each rep — stretch from the shoulder blades, not by rounding the lower back",
     sets: 3,
-    reps: "8–10",
-    intensity: "RIR 1–3",
+    reps: "8–12",
+    intensity: "RIR 1–2",
     tempo: "Row to the lower ribs, squeeze the shoulder blades a beat, return under control to a full stretch",
     rest: "2–3 min",
     cues: [
@@ -509,7 +507,7 @@ const exercises = {
     setup: "Lie chest-down on a bench set to roughly 30–45°, feet braced. Dumbbells hanging at full stretch, neutral grip",
     sets: 2,
     reps: "8–12",
-    intensity: "RIR 1–3",
+    intensity: "RIR 1–2",
     tempo: "Row the dumbbells toward the hips, hold a beat, lower under control to a full stretch",
     rest: "2 min",
     cues: [
@@ -530,10 +528,10 @@ const exercises = {
     altMachine: "Cable Lateral Raise",
     setup: "Stand tall, dumbbells at your sides, slight fixed elbow bend, shoulders down",
     sets: 2,
-    reps: "12–15",
-    intensity: "RIR 1–2",
+    reps: "12–20",
+    intensity: "RIR 0–2",
     tempo: "Raise to shoulder height, brief pause, lower under control",
-    rest: "60–90 sec",
+    rest: "90 sec",
     cues: [
       "Lateral delts' second weekly session — four quality sets a week builds the width",
       "Strict form even when the back work has drained you",
@@ -555,17 +553,17 @@ const exercises = {
     setup: "Feet mid-platform and shoulder-width or slightly wider. Brace the core and keep the knees tracking out",
     sets: 3,
     reps: "8–12",
-    intensity: "RIR 1–3",
+    intensity: "RIR 1–2",
     tempo: "Press out smoothly, lower under control to a consistent depth",
     rest: "2–3 min",
     cues: [
       "Primary leg movement — go heavy but keep every rep controlled",
       "Use a depth you can own without the lower back lifting from the pad",
       "Same depth every rep so the load means something week to week",
-      "1–3 reps in reserve; no ego sets on the stack"
+      "1–2 reps in reserve; no ego sets on the stack"
     ],
     muscle: "Legs" as Muscle,
-    weight: "120–140 KG",
+    weight: "280–320 KG (trial range)",
     video: "https://www.youtube.com/watch?v=K5n2vg3oZa4",
   },
   legCurl: {
@@ -579,7 +577,7 @@ const exercises = {
     reps: "8–12",
     intensity: "RIR 1–2",
     tempo: "Curl hard, squeeze at full contraction, control the return",
-    rest: "90–120 sec",
+    rest: "2–3 min",
     cues: [
       "The heavier of the two weekly hamstring sessions",
       "Feet flexed toward the shins",
@@ -589,29 +587,6 @@ const exercises = {
     muscle: "Legs" as Muscle,
     weight: "40–45 KG",
     video: "https://www.youtube.com/watch?v=Orxowest56U",
-  },
-  bulgarianSplitSquat: {
-    name: "Bulgarian Split Squat",
-    img: "bulgarianSplitSquat",
-    target: "Quads",
-    secondaryMuscles: ["Glutes", "Hamstrings"],
-    machine: "Dumbbells + Bench",
-    altMachine: "Smith Machine Split Squat",
-    setup: "Dumbbell in each hand at your sides, rear foot up on the bench, front foot far enough forward that the knee reaches about 90°. Torso upright",
-    sets: 2,
-    reps: "8–10 per leg",
-    intensity: "RIR 1–3",
-    tempo: "Lower under control, then drive up through the front leg",
-    rest: "2 min",
-    cues: [
-      "Stable balance and a comfortable range of motion beat extra depth",
-      "Front knee tracks over the toes, never caves inward",
-      "Drive from the front leg — the back leg is a kickstand",
-      "Counts as direct work for both quads and glutes"
-    ],
-    muscle: "Legs" as Muscle,
-    weight: "16–20 KG / hand",
-    video: "https://www.youtube.com/watch?v=hPlKPjohFS0",
   },
   hipThrust: {
     name: "Hip Thrust",
@@ -623,18 +598,40 @@ const exercises = {
     setup: "Bench under the shoulder blades, bar padded at the hip crease, chin tucked",
     sets: 2,
     reps: "8–12",
-    intensity: "RIR 1–3",
+    intensity: "RIR 1–2",
     tempo: "Drive the hips up, squeeze at lockout for a beat, lower under control",
     rest: "2 min",
     cues: [
       "Finish with controlled hip extension, not an arched lower back",
       "Ribs down and chin tucked throughout",
-      "The main direct glute movement of the week",
+      "The direct glute movement of the week",
       "Squeeze hard at lockout rather than chasing the load"
     ],
     muscle: "Glutes" as Muscle,
     weight: "60–80 KG",
     video: "https://www.youtube.com/watch?v=CvuVYMFd11g",
+  },
+  hipAbductionMachine: {
+    name: "Hip Abduction Machine",
+    img: "hipAbductionMachine",
+    target: "Glutes",
+    secondaryMuscles: ["Outer Hips"],
+    machine: "Hip Abduction Machine",
+    altMachine: "Cable Abduction",
+    setup: "Stand with the hips square and the working leg moving out to the side in a clean controlled range without twisting",
+    sets: 2,
+    reps: "12–20",
+    intensity: "RIR 0–2",
+    tempo: "Open to the stop, squeeze a beat, return under control",
+    rest: "60–90 sec",
+    cues: [
+      "Extra glute and hip support without overloading the spine",
+      "Keep the torso upright and pelvis level",
+      "The range is controlled; don't force the full range if the hips twist",
+      "This is a support movement, not a test of ego"
+    ],
+    muscle: "Glutes" as Muscle,
+    video: "https://www.youtube.com/watch?v=GFLdXep7rJ8",
   },
   pecDeckSat: {
     name: "Pec Deck / Chest Fly",
@@ -646,14 +643,14 @@ const exercises = {
     setup: "Same setup as Monday — handles at mid-chest height, shoulder blades back and down, fixed elbow bend",
     sets: 2,
     reps: "12–15",
-    intensity: "RIR 1–2",
+    intensity: "RIR 0–2",
     tempo: "Squeeze together, hold a beat, open slowly into a stretch",
     rest: "60–120 sec",
     cues: [
-      "Chest's third weekly exposure — an accessory, not another maximal pressing session",
+      "Third chest exposure of the week — keep it controlled and targeted",
       "Run it after the leg work so it never compromises the main lower-body lifts",
-      "Lighter than Monday by design",
-      "Stop with 1–2 reps left"
+      "Stay 0–2 reps shy of failure",
+      "Stop with a strong squeeze and no sloppy reps"
     ],
     muscle: "Chest" as Muscle,
     video: "https://www.youtube.com/watch?v=ze4JaQCcGLg",
@@ -723,14 +720,13 @@ const dayPrograms: Record<DayKey, DayProgram> = {
   },
   tuesday: {
     eyebrow: "Tuesday",
-    title: "Zone 2 Cardio",
-    color: INK.cyan,
+    title: "Rest & Recovery",
+    color: INK.purple,
     warmup: [],
     work: [],
     recovery: {
-      duration: "35–45 min",
-      short: "35–45 min · conversational · ~3–4/10 · walk, elliptical or bike",
-      note: "Aerobic fitness and fat loss without compromising lifting recovery. Use a pace that lets you speak in complete sentences — heart rate can guide intensity, but the right range varies by person. Finish feeling you could have continued a little longer. Do not turn this into an interval session.",
+      note: "Keep the day truly off from resistance work. Walking, mobility, hydration, sleep and a steady diet are the priority. Do not add extra training volume just because you feel fresh.",
+      short: "Rest. Walking, food, sleep, and recovery — no extra workout.",
     },
   },
   wednesday: {
@@ -750,13 +746,13 @@ const dayPrograms: Record<DayKey, DayProgram> = {
   },
   thursday: {
     eyebrow: "Thursday",
-    title: "Rest and Recovery",
+    title: "Rest & Recovery",
     color: INK.purple,
     warmup: [],
     work: [],
     recovery: {
-      note: "Let fatigue dissipate before the two consecutive trainer-led sessions. Normal daily walking, light mobility if you want it, adequate food and hydration, and sleep. Avoid adding an extra hard workout simply because this is a non-training day.",
-      short: "Rest. Walking, light mobility, food, sleep — no extra workout.",
+      note: "Let fatigue dissipate before the trainer-led back and leg sessions. Keep movement light, sleep consistent and avoid adding cardio or extra lifting just because you are not sore.",
+      short: "Rest. Walking, mobility, food, sleep — no extra workout.",
     },
   },
   friday: {
@@ -782,21 +778,20 @@ const dayPrograms: Record<DayKey, DayProgram> = {
     work: [
       exercises.legPress,
       exercises.legCurl,
-      exercises.bulgarianSplitSquat,
       exercises.hipThrust,
+      exercises.hipAbductionMachine,
       exercises.pecDeckSat,
     ],
   },
   sunday: {
     eyebrow: "Sunday",
-    title: "Zone 2 Cardio",
-    color: INK.cyan,
+    title: "Rest & Recovery",
+    color: INK.purple,
     warmup: [],
     work: [],
     recovery: {
-      duration: "30–45 min",
-      short: "30–45 min · easy · lower-impact option if the legs are sore",
-      note: "Keep this easy enough to recover from Friday and Saturday. If leg soreness is significant, pick a lower-impact option or shorten the session.",
+      note: "Take the full day off from structured lifting. Prioritise sleep, food, stress management and normal movement. This is recovery time, not a second opportunity to train.",
+      short: "Rest. Recovery, sleep, food, and normal daily movement only.",
     },
   },
 }
@@ -846,16 +841,16 @@ const intensityRules = [
  * `indirect` is listed separately and never counted as a direct session.
  */
 const weeklyVolume = [
+  { muscle: "Chest", direct: 11, days: "Mon · Wed · Sat", bar: 11, hero: true },
   { muscle: "Back", direct: 13, days: "Mon · Wed · Fri", bar: 13, hero: true },
-  { muscle: "Chest", direct: 9, days: "Mon · Wed · Sat", bar: 9, hero: true },
-  { muscle: "Quadriceps", direct: 7, days: "Mon · Sat", bar: 7, indirect: "includes the unilateral split-squat work" },
-  { muscle: "Hamstrings", direct: 6, days: "Wed · Sat", bar: 6 },
   { muscle: "Lateral Delts", direct: 4, days: "Mon · Fri", bar: 4, hero: true },
   { muscle: "Rear Delts", direct: 4, days: "Wed · Fri", bar: 4 },
-  { muscle: "Glutes", direct: 4, days: "Sat", bar: 4, indirect: "plus leg-press work on Monday and Saturday" },
   { muscle: "Front Delts", direct: 2, days: "Wed", bar: 2, indirect: "plus every incline and overhead press" },
   { muscle: "Biceps", direct: 2, days: "Wed", bar: 2, indirect: "plus all the pulling" },
   { muscle: "Triceps", direct: 2, days: "Mon", bar: 2, indirect: "plus all the pressing" },
+  { muscle: "Quadriceps", direct: 5, days: "Mon · Sat", bar: 5 },
+  { muscle: "Hamstrings", direct: 6, days: "Wed · Sat", bar: 6 },
+  { muscle: "Glutes", direct: 4, days: "Sat", bar: 4, indirect: "plus leg-press and hip thrust work" },
 ]
 
 const nutrition = [
@@ -868,12 +863,12 @@ const nutrition = [
 
 const weekOverview = [
   { label: "Mon", tag: "Chest", color: INK.green },
-  { label: "Tue", tag: "Zone 2", color: INK.cyan },
+  { label: "Tue", tag: "Rest", color: INK.purple },
   { label: "Wed", tag: "Upper", color: INK.green },
   { label: "Thu", tag: "Rest", color: INK.purple },
   { label: "Fri", tag: "Back", color: INK.yellow },
   { label: "Sat", tag: "Legs", color: INK.yellow },
-  { label: "Sun", tag: "Zone 2", color: INK.cyan },
+  { label: "Sun", tag: "Rest", color: INK.purple },
 ]
 
 /** Working sets per lifting day, for the volume section summary. */
@@ -1609,7 +1604,7 @@ export default function PersonalTrainingPage() {
           {view === "full" ? (
             <>
               <p className="max-w-xl text-base leading-relaxed text-black">
-                {weeklyWorkingSets} working sets across 4 lifting days · 2 Zone 2 sessions · 1 full rest day. Chest and back are trained
+                {weeklyWorkingSets} working sets across 4 lifting days · 3 recovery days · no Zone 2 cardio. Chest and back are trained
                 three times a week, with Friday and Saturday fixed as the trainer-led anchors. Tap a set to check it off — progress is
                 saved on this device.
               </p>
