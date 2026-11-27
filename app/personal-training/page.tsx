@@ -547,31 +547,53 @@ const exercises = {
   },
 
   // ── Saturday · Legs + Chest Accessory (trainer) ──
-  legPress: {
-    name: "45-Degree Leg Press",
+  legPressHighFeet: {
+    name: "45-Degree Leg Press — High Foot Placement",
     img: "legPress",
-    target: "Quads",
-    secondaryMuscles: ["Glutes", "Hamstrings"],
+    target: "Quads & Glutes",
+    secondaryMuscles: ["Hamstrings", "Adductors"],
     machine: "45-Degree Leg Press",
-    altMachine: "Hack Squat",
-    setup: "Feet mid-platform and shoulder-width or slightly wider. Brace the core and keep the knees tracking out",
-    sets: 3,
-    reps: "8–12",
+    setup: "Feet high on the platform, shoulder-width. More hip bend and less knee travel — stop the depth before the lower back curls off the pad",
+    sets: 2,
+    reps: "6–8",
     intensity: "RIR 1–2",
-    tempo: "Press out smoothly, lower under control to a consistent depth",
+    tempo: "Lower over 2–3 seconds to a controlled depth, press out through the whole foot — no bouncing at the bottom",
     rest: "2–3 min",
     cues: [
-      "Primary leg movement — go heavy but keep every rep controlled",
-      "Use a depth you can own without the lower back lifting from the pad",
-      "Same depth every rep so the load means something week to week",
+      "Opening heavy compound — run it first while you're fresh",
+      "Heels stay down; push through the whole foot",
+      "Adjust the load if the higher foot position changes your depth or technique",
       "1–2 reps in reserve; no ego sets on the stack"
     ],
     muscle: "Legs" as Muscle,
-    weight: "280–320 KG (trial range)",
+    weight: "280–300 KG (trial)",
+    video: "https://www.youtube.com/watch?v=K5n2vg3oZa4",
+  },
+  legPressLowFeet: {
+    name: "45-Degree Leg Press — Medium/Low Foot Placement",
+    img: "legPress",
+    target: "Quads",
+    secondaryMuscles: ["Glutes"],
+    machine: "45-Degree Leg Press",
+    altMachine: "Hack Squat",
+    setup: "Feet mid-to-low on the platform, shoulder-width. The knees travel further forward — heels stay down, knees track over the toes",
+    sets: 2,
+    reps: "6–8",
+    intensity: "RIR 1–2",
+    tempo: "Lower over 2–3 seconds, press out smoothly to a consistent depth",
+    rest: "2–3 min",
+    cues: [
+      "Quad-focused sets straight after the high-foot work",
+      "Only go as deep as you can without the heels lifting or the lower back rounding",
+      "Same depth every rep so the load means something week to week",
+      "Adjust the load if the foot change alters your range of motion"
+    ],
+    muscle: "Legs" as Muscle,
+    weight: "300 KG",
     video: "https://www.youtube.com/watch?v=K5n2vg3oZa4",
   },
   legCurl: {
-    name: "Hamstring Curl",
+    name: "Leg Curl Machine",
     img: "legCurl",
     target: "Hamstrings",
     secondaryMuscles: [],
@@ -579,9 +601,9 @@ const exercises = {
     setup: "Line the knee joints up with the machine's pivot. Thigh pad tight if seated",
     sets: 3,
     reps: "8–12",
-    intensity: "RIR 1–2",
-    tempo: "Curl hard, squeeze at full contraction, control the return",
-    rest: "2–3 min",
+    intensity: "RIR 0–2",
+    tempo: "Curl hard, squeeze at full contraction, lower over 2–3 seconds",
+    rest: "90–120 sec",
     cues: [
       "The heavier of the two weekly hamstring sessions",
       "Feet flexed toward the shins",
@@ -592,50 +614,51 @@ const exercises = {
     weight: "40–45 KG",
     video: "https://www.youtube.com/watch?v=Orxowest56U",
   },
-  hipThrust: {
-    name: "Hip Thrust",
-    img: "hipThrust",
-    target: "Glutes",
-    secondaryMuscles: ["Hamstrings"],
-    machine: "Smith Machine Hip Thrust",
-    altMachine: "Glute Drive Machine",
-    setup: "Bench under the shoulder blades, bar padded at the hip crease, chin tucked",
-    sets: 2,
-    reps: "8–12",
-    intensity: "RIR 1–2",
-    tempo: "Drive the hips up, squeeze at lockout for a beat, lower under control",
-    rest: "2 min",
-    cues: [
-      "Finish with controlled hip extension, not an arched lower back",
-      "Ribs down and chin tucked throughout",
-      "The direct glute movement of the week",
-      "Squeeze hard at lockout rather than chasing the load"
-    ],
-    muscle: "Glutes" as Muscle,
-    weight: "60–80 KG",
-    video: "https://www.youtube.com/watch?v=CvuVYMFd11g",
-  },
-  hipAbductionMachine: {
-    name: "Hip Abduction Machine",
-    img: "hipAbductionMachine",
-    target: "Glutes",
-    secondaryMuscles: ["Outer Hips"],
-    machine: "Hip Abduction Machine",
-    altMachine: "Cable Abduction",
-    setup: "Stand with the hips square and the working leg moving out to the side in a clean controlled range without twisting",
-    sets: 2,
-    reps: "12–20",
+  legExtension: {
+    name: "Leg Extension Machine",
+    img: "legExtension",
+    target: "Quads",
+    secondaryMuscles: [],
+    machine: "Leg Extension Machine",
+    setup: "Sit back firmly with the hips locked into the seat. Knee joint lined up with the machine's pivot, shin pad just above the ankles",
+    sets: 3,
+    reps: "10–15",
     intensity: "RIR 0–2",
-    tempo: "Open to the stop, squeeze a beat, return under control",
+    tempo: "Extend smoothly, squeeze the quads at the top for a beat, lower over 2–3 seconds",
     rest: "60–90 sec",
     cues: [
-      "Extra glute and hip support without overloading the spine",
-      "Keep the torso upright and pelvis level",
-      "The range is controlled; don't force the full range if the hips twist",
-      "This is a support movement, not a test of ego"
+      "Quad isolation after the heavy pressing — no spinal load",
+      "Use a full range you can own comfortably; don't force the deepest knee bend",
+      "Squeeze hard at the top rather than chasing the stack",
+      "Start conservative and log the load you settle on"
     ],
-    muscle: "Glutes" as Muscle,
-    video: "https://www.youtube.com/watch?v=GFLdXep7rJ8",
+    muscle: "Legs" as Muscle,
+    weight: "To be determined",
+    video: "https://www.youtube.com/watch?v=4ZDm5EbiFI8",
+  },
+  smithCalfRaise: {
+    name: "Smith Machine Standing Calf Raise",
+    img: "calfRaise",
+    imgNote: "Photo shows a standing calf raise machine — same movement, done under the Smith bar",
+    target: "Calves",
+    secondaryMuscles: [],
+    machine: "Smith Machine + Step or Plate",
+    altMachine: "Standing Calf Raise Machine",
+    setup: "Set the safety stops first. Balls of the feet on a step or plate, heels hanging free, bar across the upper back, knees straight but not locked",
+    sets: 3,
+    reps: "10–15",
+    intensity: "RIR 0–2",
+    tempo: "Rise to a full squeeze, lower over 2–3 seconds into a deep heel-down stretch, pause a beat at the bottom",
+    rest: "60–90 sec",
+    cues: [
+      "Set the Smith machine safety stops before the first rep",
+      "Pause at the bottom — no bouncing out of the stretch",
+      "Knees stay straight; don't bend them to cheat height",
+      "Calves need the full stretch more than they need the load"
+    ],
+    muscle: "Legs" as Muscle,
+    weight: "To be determined",
+    video: "https://www.youtube.com/watch?v=SVtg-1loH4c",
   },
   pecDeckSat: {
     name: "Pec Deck / Chest Fly",
@@ -648,7 +671,7 @@ const exercises = {
     sets: 2,
     reps: "12–15",
     intensity: "RIR 0–2",
-    tempo: "Squeeze together, hold a beat, open slowly into a stretch",
+    tempo: "Squeeze together, hold a beat, open over 2–3 seconds into a stretch",
     rest: "60–120 sec",
     cues: [
       "Third chest exposure of the week — keep it controlled and targeted",
@@ -657,7 +680,7 @@ const exercises = {
       "Stop with a strong squeeze and no sloppy reps"
     ],
     muscle: "Chest" as Muscle,
-    weight: "40 KG",
+    weight: "To be determined",
     video: "https://www.youtube.com/watch?v=ze4JaQCcGLg",
   },
 } as const
@@ -779,12 +802,13 @@ const dayPrograms: Record<DayKey, DayProgram> = {
     title: "Legs + Chest Accessory",
     color: INK.yellow,
     warmup: warmupLower,
-    safety: "Your trainer may reorder these based on fatigue, equipment and technique. Keep the overall volume similar unless there is a clear reason to change it.",
+    safety: "Set the Smith machine safety stops before the calf raises. If a foot-placement change alters your leg press range of motion or technique, adjust the load. Your trainer may reorder exercises for fatigue or equipment — keep the overall volume similar.",
     work: [
-      exercises.legPress,
+      exercises.legPressHighFeet,
+      exercises.legPressLowFeet,
       exercises.legCurl,
-      exercises.hipThrust,
-      exercises.hipAbductionMachine,
+      exercises.legExtension,
+      exercises.smithCalfRaise,
       exercises.pecDeckSat,
     ],
   },
@@ -846,16 +870,17 @@ const intensityRules = [
  * `indirect` is listed separately and never counted as a direct session.
  */
 const weeklyVolume = [
-  { muscle: "Chest", direct: 11, days: "Mon · Wed · Sat", bar: 11, hero: true },
+  { muscle: "Chest", direct: 9, days: "Mon · Wed · Sat", bar: 9, hero: true },
   { muscle: "Back", direct: 13, days: "Mon · Wed · Fri", bar: 13, hero: true },
   { muscle: "Lateral Delts", direct: 4, days: "Mon · Fri", bar: 4, hero: true },
   { muscle: "Rear Delts", direct: 4, days: "Wed · Fri", bar: 4 },
   { muscle: "Front Delts", direct: 2, days: "Wed", bar: 2, indirect: "plus every incline and overhead press" },
   { muscle: "Biceps", direct: 2, days: "Wed", bar: 2, indirect: "plus all the pulling" },
   { muscle: "Triceps", direct: 2, days: "Mon", bar: 2, indirect: "plus all the pressing" },
-  { muscle: "Quadriceps", direct: 5, days: "Mon · Sat", bar: 5 },
+  { muscle: "Quadriceps", direct: 9, days: "Mon · Sat", bar: 9 },
   { muscle: "Hamstrings", direct: 6, days: "Wed · Sat", bar: 6 },
-  { muscle: "Glutes", direct: 4, days: "Sat", bar: 4, indirect: "plus leg-press and hip thrust work" },
+  { muscle: "Calves", direct: 3, days: "Sat", bar: 3 },
+  { muscle: "Glutes", direct: 0, days: "—", bar: 0, indirect: "high-foot leg press on Saturday, plus Monday's leg press" },
 ]
 
 const nutrition = [
@@ -1820,8 +1845,8 @@ export default function PersonalTrainingPage() {
               </Panel>
               <p className={footnote}>
                 Direct working sets only, counted from the sessions above. Compounds also stimulate secondary muscles, but indirect work is
-                never counted as a direct session. A single exercise can be direct for two muscles — Bulgarian split squats count for quads
-                and glutes — so these rows deliberately sum to more than the {weeklyWorkingSets} working sets in the week.
+                never counted as a direct session. Each exercise counts toward one muscle only, so these rows add up to the{" "}
+                {weeklyWorkingSets} working sets in the week.
               </p>
               <p className="text-[13px] leading-relaxed text-black">
                 <strong className="font-bold">Chest and back are deliberately prioritised, and direct arm volume is low.</strong>{" "}
