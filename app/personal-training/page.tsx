@@ -220,6 +220,7 @@ const exercises = {
       "Log the load you settle on"
     ],
     muscle: "Chest" as Muscle,
+    weight: "40 KG",
     video: "https://www.youtube.com/watch?v=ze4JaQCcGLg",
   },
   seatedRowMachineMon: {
@@ -264,6 +265,7 @@ const exercises = {
       "The reps should be the hard part"
     ],
     muscle: "Shoulders" as Muscle,
+    weight: "12.5 KG / hand",
     video: "https://www.youtube.com/watch?v=Kl3LEzQ5Zqs",
   },
   tricepsPressMachine: {
@@ -423,7 +425,7 @@ const exercises = {
       "Light load, hard squeeze"
     ],
     muscle: "Shoulders" as Muscle,
-    weight: "30–35 KG",
+    weight: "40 KG",
     video: "https://www.youtube.com/watch?v=dC7jhEk-29A",
   },
   legCurlWed: {
@@ -495,6 +497,7 @@ const exercises = {
       "Take the full 2–3 minutes between sets"
     ],
     muscle: "Back" as Muscle,
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=LyZH4UGdDTc",
   },
   chestSupportedDumbbellRow: {
@@ -539,6 +542,7 @@ const exercises = {
       "Drop the weight rather than letting the technique go"
     ],
     muscle: "Shoulders" as Muscle,
+    weight: "12.5 KG / hand",
     video: "https://www.youtube.com/watch?v=Kl3LEzQ5Zqs",
   },
 
@@ -653,6 +657,7 @@ const exercises = {
       "Stop with a strong squeeze and no sloppy reps"
     ],
     muscle: "Chest" as Muscle,
+    weight: "40 KG",
     video: "https://www.youtube.com/watch?v=ze4JaQCcGLg",
   },
 } as const
