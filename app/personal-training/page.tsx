@@ -243,6 +243,7 @@ const exercises = {
       "Start conservative and log the load"
     ],
     muscle: "Back" as Muscle,
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=TeFo51Q_Nsc",
   },
   dumbbellLateralRaiseMon: {
@@ -288,6 +289,7 @@ const exercises = {
       "This is about effective tension, not loading the stack"
     ],
     muscle: "Triceps" as Muscle,
+    weight: "14 KG",
     video: "https://www.youtube.com/watch?v=YdB1HMCG2yc",
   },
   legPressMon: {
@@ -357,6 +359,7 @@ const exercises = {
       "Same logged load as Monday unless it feels different"
     ],
     muscle: "Back" as Muscle,
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=TeFo51Q_Nsc",
   },
   shoulderPress: {
@@ -680,7 +683,7 @@ const exercises = {
       "Stop with a strong squeeze and no sloppy reps"
     ],
     muscle: "Chest" as Muscle,
-    weight: "To be determined",
+    weight: "40 KG",
     video: "https://www.youtube.com/watch?v=ze4JaQCcGLg",
   },
 } as const
