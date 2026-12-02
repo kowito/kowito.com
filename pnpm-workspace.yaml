@@ -2,3 +2,5 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   '@reown/appkit': false
+  esbuild: false
+  workerd: false

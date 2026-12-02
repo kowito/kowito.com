@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local Cloudflare Pages runs (wrangler pages dev)
 .wrangler
+
+# local Pages secrets (PASSKEY_SETUP_CODE)
+.dev.vars

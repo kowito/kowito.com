@@ -17,6 +17,7 @@ Personal portfolio site for Kowit C. — Digital Craftsman.
 |---|---|
 | `/` | Homepage — intro, the Safe wallet and other tools on the site, open source highlights, tech stack, contact |
 | `/personal-training` | Machine-only Mon–Wed–Fri workout plan with coaching cues |
+| `/personal-training/progress` | Private training log: sign in with a passkey, log every set (weight × reps), see each lift's history |
 | `/diet` | Thai street food meal plan with 7-day schedule |
 | `/books` | Bookshelf — every book on the shelf in order, with covers, grouped by topic, with store links |
 | `/apple-prices` | Apple price check — pick a MacBook Pro, Mac mini or iPhone configuration and compare Apple's prices in Japan, Singapore, Hong Kong, Taiwan and China with Thailand, in baht |
@@ -73,3 +74,18 @@ pnpm lint
 ## Contact
 
 hi@kowito.com
+
+## Training log
+
+`/personal-training/progress` is a private, set-by-set log of the program in `app/personal-training/program.ts`. Only the owner can open it, by signing in with a passkey (Face ID / Touch ID).
+
+- **Code:** page in `app/personal-training/progress`, API in `lib/progress/server.ts`, served by the Pages Function `functions/api/progress/[[path]].ts`. Tables are created on first request; there is no migration step.
+- **Cloudflare setup (once):**
+  1. Create a D1 database (any name), e.g. `wrangler d1 create kowito-training`.
+  2. Pages → Settings → Bindings: add a **D1 database** binding named `DB` pointing at it.
+  3. Pages → Settings → Variables and Secrets: add a **secret** `PASSKEY_SETUP_CODE` with a long random value (`openssl rand -base64 24`).
+  4. Redeploy, open `/personal-training/progress`, enter the setup code and create the passkey.
+- **Who can add a passkey:** with no passkey yet, whoever knows the setup code. Once one exists the code stops working, and more devices are added from inside the log ("Add device").
+- **History** is keyed by exercise name, so the same lift on two days shares one history; renaming an exercise starts a new one.
+- **Locally:** put `PASSKEY_SETUP_CODE=…` in `.dev.vars`, then `pnpm dev:pages` (static build + `wrangler pages dev` with a local D1). Passkeys made on `localhost` only work there.
+

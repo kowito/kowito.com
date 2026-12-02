@@ -7,6 +7,7 @@
     "dev:reset": "sh -c 'lsof -ti tcp:3000 | xargs kill -9 2>/dev/null || true; next dev -p 3000'",
     "build": "next build",
     "start": "serve -s out -l 3001",
+    "dev:pages": "next build && wrangler pages dev out --d1 DB --compatibility-date 2026-11-30",
     "lint": "eslint .",
     "prices": "node scripts/fetch-apple-prices.mjs",
     "test": "vitest run"
@@ -17,6 +18,8 @@
     "@safe-global/protocol-kit": "8.0.11",
     "@safe-global/safe-deployments": "1.37.66",
     "@safe-global/types-kit": "4.0.1",
+    "@simplewebauthn/browser": "^14.0.0",
+    "@simplewebauthn/server": "^14.1.0",
     "@tailwindcss/typography": "^0.5.19",
     "@tanstack/react-query": "5.105.1",
     "@walletconnect/ethereum-provider": "2.26.0",
@@ -43,6 +46,7 @@
     "serve": "^14.2.6",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3",
-    "vitest": "5.0.5"
+    "vitest": "5.0.5",
+    "wrangler": "^4.170.0"
   }
 }
