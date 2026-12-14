@@ -44,6 +44,7 @@ const fatigueRules = [
   { when: "Soreness or fatigue persisting", then: "Reduce accessory volume before cutting the main exercises." },
   { when: "Weight loss stalls", then: "Check dietary adherence and the weight trend first. Do not automatically add cardio or lifting volume." },
   { when: "Technique deteriorating or pain", then: "Stop the set. Modify the movement rather than forcing the planned load." },
+  { when: "Elbows or shoulders aching", then: "Drop Tuesday's arms & delts block first. Keep the lifting-day sets and the main lifts." },
   { when: "Every week", then: "Hold a consistent sleep schedule and an adequate sleep duration — recovery is part of the program, not an optional extra." },
 ]
 
@@ -69,13 +70,13 @@ const intensityRules = [
 const weeklyVolume = [
   { muscle: "Upper Chest", direct: 8, days: "Mon · Wed · Sat", bar: 8, hero: true },
   { muscle: "Lats", direct: 8, days: "Mon · Fri", bar: 8, hero: true },
-  { muscle: "Lateral Delts", direct: 9, days: "Mon · Wed · Fri", bar: 9, hero: true },
+  { muscle: "Lateral Delts", direct: 15, days: "Mon · Tue · Wed · Fri · Sat", bar: 15, hero: true },
   { muscle: "Mid Chest", direct: 2, days: "Mon", bar: 2 },
   { muscle: "Upper Back", direct: 6, days: "Wed · Fri", bar: 6, indirect: "plus every pulldown and the lat row" },
   { muscle: "Rear Delts", direct: 4, days: "Wed · Fri", bar: 4 },
   { muscle: "Front Delts", direct: 0, days: "—", bar: 0, indirect: "all 6 incline press sets" },
-  { muscle: "Biceps", direct: 2, days: "Wed", bar: 2, indirect: "plus all the pulling" },
-  { muscle: "Triceps", direct: 2, days: "Mon", bar: 2, indirect: "plus all the pressing" },
+  { muscle: "Biceps", direct: 15, days: "Mon · Tue · Wed · Fri · Sat", bar: 15, hero: true, indirect: "plus all the pulling" },
+  { muscle: "Triceps", direct: 15, days: "Mon · Tue · Wed · Fri · Sat", bar: 15, hero: true, indirect: "plus all the pressing" },
   { muscle: "Quadriceps", direct: 9, days: "Mon · Sat", bar: 9 },
   { muscle: "Hamstrings", direct: 6, days: "Wed · Sat", bar: 6 },
   { muscle: "Calves", direct: 3, days: "Sat", bar: 3 },
@@ -95,7 +96,7 @@ const nutrition = [
 
 const weekOverview = [
   { label: "Mon", tag: "Chest", color: INK.green },
-  { label: "Tue", tag: "Rest", color: INK.purple },
+  { label: "Tue", tag: "Arms", color: INK.purple },
   { label: "Wed", tag: "Upper", color: INK.green },
   { label: "Thu", tag: "Rest", color: INK.purple },
   { label: "Fri", tag: "Back", color: INK.yellow },
@@ -527,6 +528,7 @@ function DaySection({
         {complete && <DoneStamp />}
       </div>
 
+      {program.recovery && <p className={sectionIntro}>{program.recovery.note}</p>}
       {program.safety && <SafetyNote>{program.safety}</SafetyNote>}
 
       {/* Warm-up — collapsed into one block */}
@@ -842,7 +844,7 @@ export default function PersonalTrainingPage() {
           {view === "full" ? (
             <>
               <p className="max-w-xl text-base leading-relaxed text-black">
-                {weeklyWorkingSets} working sets across 4 lifting days · 3 recovery days · no Zone 2 cardio. Chest and back are trained
+                {weeklyWorkingSets} working sets: 4 main lifting days plus a short Tuesday arms &amp; delts session, so arms and delts train 5 days a week · 2 full rest days · no Zone 2 cardio. Chest and back are trained
                 three times a week, with Friday and Saturday fixed as the trainer-led anchors. Tap a set to check it off — progress is
                 saved on this device.
               </p>
@@ -857,7 +859,7 @@ export default function PersonalTrainingPage() {
             </>
           ) : (
             <p className="text-sm font-bold leading-relaxed text-black">
-              {weeklyWorkingSets}{" "}working sets · 4 lifting days · chest &amp; back 3×/week · Fri &amp; Sat trainer
+              {weeklyWorkingSets}{" "}working sets · 4 lifting days + arms &amp; delts 5×/week · Fri &amp; Sat trainer
             </p>
           )}
 
@@ -880,8 +882,9 @@ export default function PersonalTrainingPage() {
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-black">
                 Maximise muscle hypertrophy while reducing body fat and preserving strength through the deficit.
-                Priority muscles: the upper chest; the lateral delts for shoulder width; and the lats for back width. Upper back,
-                arms, legs and glutes are trained to keep development balanced.
+                Priority muscles: the upper chest; the lateral delts for shoulder width; the lats for back width; and, for a 4-week block,
+                the arms — biceps, triceps and side delts get 3 sets five days a week. Upper back, legs and glutes are trained to keep
+                development balanced.
               </p>
               <p className={`mt-2 ${footnote}`}>
                 Friday and Saturday are trainer-led and fixed — the rest of the week is built around them, not the other way round.
@@ -1056,10 +1059,60 @@ export default function PersonalTrainingPage() {
                 never counted as a direct session. Each exercise counts toward one muscle only, so these rows add up to the{" "}
                 {weeklyWorkingSets} working sets in the week.
               </p>
+            </section>
+
+            {/* Arms & delts, 5 days a week */}
+            <section className="space-y-4">
+              <Reveal>
+                <SectionTitle title="Arms & Delts 5× a Week" sub="4-week block" color={INK.pink} />
+              </Reveal>
+              <p className={sectionIntro}>
+                3 sets each of side delts, biceps and triceps on Monday, Tuesday, Wednesday, Friday and Saturday, 1–2 reps short of
+                failure: at the end of the four lifting days, and as a 20-minute block on Tuesday. Thursday and Sunday are full rest days.
+                Biceps and triceps go from 2 to 15 direct sets a week, side delts from 9 to 15.
+              </p>
+              <Panel className="space-y-3 p-4 text-[13px] leading-relaxed">
+                <p className="font-bold">What the research says</p>
+                <ul className="list-disc space-y-2 pl-5">
+                  <li>
+                    The{" "}
+                    <a
+                      href="https://jeffnippardmusclelab.com/blogs/science/high-volume-high-frequency-arm-training-in-a-highly-resistance-trained-male-a-single-participant-case-report"
+                      className="font-bold underline underline-offset-2"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      daily arm training case report
+                    </a>{" "}
+                    (Edsey, Pelland, Robinson, Nippard &amp; D&rsquo;Souza, 2026): one trained man did biceps and triceps every day for 30
+                    days. Flexed arm size went up 1.6 cm. But his weekly sets doubled (14 → 28 per muscle) and he ate in a 5–10% calorie
+                    surplus at the same time, and the authors say it &ldquo;cannot establish&rdquo; that training daily was what worked. It
+                    is one person, self-published and not peer reviewed.
+                  </li>
+                  <li>
+                    Controlled trials that keep weekly sets equal find no extra growth from training more often: 3 vs 6 sessions a week grew
+                    the same (
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/30363041/" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+                      Saric et al., 2019
+                    </a>
+                    ), and a{" "}
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/30236847/" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+                      2019 review
+                    </a>{" "}
+                    reached the same conclusion.
+                  </li>
+                  <li>
+                    So the gain should come from the <em>extra weekly sets</em>. Five sessions grow as well as seven with the same weekly
+                    sets, and leave two full days for elbows and shoulders to recover. In a calorie deficit, expect slower results than the
+                    case report&rsquo;s surplus.
+                  </li>
+                </ul>
+              </Panel>
               <p className="text-[13px] leading-relaxed text-black">
-                <strong className="font-bold">Upper chest, lats and lateral delts are deliberately prioritised, and direct arm volume is low.</strong>{" "}
-                If arm growth becomes a higher priority, add 2 sets of curls on Friday and 2 sets of triceps pressdowns or machine extensions
-                on Wednesday — provided recovery stays adequate.
+                <strong className="font-bold">Test it, don&rsquo;t assume it.</strong> Measure flexed upper-arm circumference on day 1 and
+                after 4 weeks — same arm, same time of day, before training (a pump inflates the number). Keep the block if your arms grew
+                and the main lifts held up; if not, go back to 2–3 arm sessions a week with the same weekly sets. If elbows or shoulders
+                ache, drop the Tuesday block first.
               </p>
             </section>
 

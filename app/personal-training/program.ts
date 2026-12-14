@@ -259,7 +259,7 @@ export const exercises = {
     machine: "Cable Machine",
     altMachine: "Triceps Pressdown",
     setup: "Set the cable high enough to keep the elbows tracking comfortably and allow a full extension overhead without discomfort",
-    sets: 2,
+    sets: 3,
     reps: "10–15",
     intensity: "RIR 0–2",
     tempo: "Extend hard, return under control to a full stretch",
@@ -376,13 +376,13 @@ export const exercises = {
     machine: "Machine Preacher Curl",
     altMachine: "Preacher Bench + EZ Bar",
     setup: "Sit upright with the backs of the arms flat on the pad, armpits into the top of it. Start every rep from a full stretch",
-    sets: 2,
+    sets: 3,
     reps: "8–12",
     intensity: "RIR 0–2",
     tempo: "Curl with constant tension, squeeze at the top, lower under control to a full stretch",
     rest: "90–120 sec",
     cues: [
-      "The week's direct biceps work",
+      "Long-length biceps work to go with the cable curls",
       "Arms glued to the pad; the pad is what removes the cheating",
       "Full controlled range of motion on every rep",
       "Keep the tempo slow enough to keep the tension honest"
@@ -669,6 +669,76 @@ export const exercises = {
     weight: "To be determined",
     video: "https://www.youtube.com/watch?v=eQ_NBB6OBH4",
   },
+
+  // ── Arms & Delts, 5 days a week (4-week block) ──
+  // 3 sets each of side delts, biceps and triceps on Mon, Tue, Wed, Fri and Sat:
+  // at the end of the lifting days, and as a short standalone session on Tuesday.
+  armsLateralRaise: {
+    name: "Dumbbell Lateral Raise",
+    img: "dumbbellLateralRaise",
+    target: "Side Delts",
+    secondaryMuscles: [],
+    machine: "Dumbbells",
+    altMachine: "Cable Lateral Raise",
+    setup: "Stand tall, dumbbells at your sides, slight fixed elbow bend, shoulders down",
+    sets: 3,
+    reps: "12–20",
+    intensity: "RIR 1–2",
+    tempo: "Raise to shoulder height, brief pause, lower over 2–3 seconds",
+    rest: "60–90 sec",
+    cues: [
+      "Side delts 5 days a week — stop 1–2 reps short of failure so the next session's sets stay good",
+      "Lighter than Monday and Friday is fine; strict reps are the point",
+      "Lead with the elbows, no swinging or shrugging",
+      "Any pinch in the front of the shoulder: lighten it, or switch to the cable version"
+    ],
+    muscle: "Shoulders" as Muscle,
+    video: "https://www.youtube.com/watch?v=Kl3LEzQ5Zqs",
+  },
+  cableCurl: {
+    name: "Cable Curl",
+    img: "bicepsCurl",
+    target: "Biceps",
+    secondaryMuscles: ["Forearms"],
+    machine: "Cable Machine (low pulley, straight or EZ bar)",
+    altMachine: "Dumbbell Curl",
+    setup: "Stand a step back from a low pulley, elbows pinned at your sides, start from straight arms",
+    sets: 3,
+    reps: "10–15",
+    intensity: "RIR 1–2",
+    tempo: "Curl up, squeeze a beat, lower over 2–3 seconds to straight arms",
+    rest: "60–90 sec",
+    cues: [
+      "Biceps 5 days a week — stop 1–2 reps short of failure",
+      "Elbows stay at your sides; no hip drive",
+      "Full stretch at the bottom of every rep",
+      "Sore elbows are the signal to back off, not to push through"
+    ],
+    muscle: "Biceps" as Muscle,
+    video: "https://www.youtube.com/watch?v=CrbTqNOlFgE",
+  },
+  tricepsPushdown: {
+    name: "Cable Triceps Pushdown",
+    img: "tricepsPushdown",
+    target: "Triceps",
+    secondaryMuscles: [],
+    machine: "Cable Machine (high pulley, rope or bar)",
+    altMachine: "Overhead Dumbbell Triceps Extension",
+    setup: "Stand close to a high pulley, elbows tucked at your sides, slight forward lean",
+    sets: 3,
+    reps: "10–15",
+    intensity: "RIR 1–2",
+    tempo: "Press down to locked elbows, squeeze a beat, return over 2–3 seconds",
+    rest: "60–90 sec",
+    cues: [
+      "Triceps 5 days a week — stop 1–2 reps short of failure",
+      "Only the forearms move; elbows stay pinned",
+      "Full lockout at the bottom of every rep",
+      "Sore elbows are the signal to back off, not to push through"
+    ],
+    muscle: "Triceps" as Muscle,
+    video: "https://www.youtube.com/watch?v=1FjkhpZsaxc",
+  },
 } as const
 
 // ─── Workout Programs ────────────────────────────────────────────────────────
@@ -691,6 +761,13 @@ const warmupLower = [
   exercises.deadBug,
 ] as const
 
+/** Tuesday: the arms & delts block on its own. */
+const armsBlock = [
+  exercises.armsLateralRaise,
+  exercises.cableCurl,
+  exercises.tricepsPushdown,
+] as const
+
 export type DayKey = "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday"
 
 export type DayProgram = {
@@ -706,7 +783,7 @@ export type DayProgram = {
   rampUp?: string
   /** Safety constraint shown prominently in both views. */
   safety?: string
-  /** Set on non-lifting days; rendered instead of an exercise list. */
+  /** Rest-day guidance. With no work it replaces the exercise list; with work it sits above it. */
   recovery?: {
     /** Zone 2 duration — omit for a full rest day. */
     duration?: string
@@ -730,17 +807,18 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
       exercises.dumbbellLateralRaiseMon,
       exercises.tricepsPressMachine,
       exercises.legPressMon,
+      exercises.cableCurl,
     ],
   },
   tuesday: {
     eyebrow: "Tuesday",
-    title: "Rest & Recovery",
+    title: "Arms & Delts + Recovery",
     color: INK.purple,
     warmup: [],
-    work: [],
+    work: armsBlock,
     recovery: {
-      note: "Keep the day truly off from resistance work. Walking, mobility, hydration, sleep and a steady diet are the priority. Do not add extra training volume just because you feel fresh.",
-      short: "Rest. Walking, food, sleep, and recovery — no extra workout.",
+      note: "Only the 20-minute arms & delts block below — everything else rests. Keep every set 1–2 reps short of failure so it doesn't cost Wednesday's session. Then walking, mobility, food and sleep.",
+      short: "Arms & delts only (~20 min). Everything else rests.",
     },
   },
   wednesday: {
@@ -756,6 +834,7 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
       exercises.preacherCurl,
       exercises.reversePecDeck,
       exercises.legCurlWed,
+      exercises.tricepsPushdown,
     ],
   },
   thursday: {
@@ -765,7 +844,7 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
     warmup: [],
     work: [],
     recovery: {
-      note: "Let fatigue dissipate before the trainer-led back and leg sessions. Keep movement light, sleep consistent and avoid adding cardio or extra lifting just because you are not sore.",
+      note: "Let fatigue dissipate before the trainer-led back and leg sessions — no arms today either, so the biceps are fresh for Friday's pulling. Keep movement light, sleep consistent and avoid adding cardio or extra lifting just because you are not sore.",
       short: "Rest. Walking, mobility, food, sleep — no extra workout.",
     },
   },
@@ -781,6 +860,8 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
       exercises.chestSupportedDumbbellRow,
       exercises.dumbbellLateralRaiseFri,
       exercises.reversePecDeck,
+      exercises.cableCurl,
+      exercises.tricepsPressMachine,
     ],
   },
   saturday: {
@@ -796,6 +877,9 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
       exercises.legExtension,
       exercises.smithCalfRaise,
       exercises.inclineCableFlySat,
+      exercises.armsLateralRaise,
+      exercises.preacherCurl,
+      exercises.tricepsPushdown,
     ],
   },
   sunday: {
