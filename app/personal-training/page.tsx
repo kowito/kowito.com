@@ -68,15 +68,15 @@ const intensityRules = [
  * `indirect` is listed separately and never counted as a direct session.
  */
 const weeklyVolume = [
-  { muscle: "Upper Chest", direct: 8, days: "Mon · Wed · Sat", bar: 8, hero: true },
+  { muscle: "Upper Chest", direct: 8, days: "Mon · Wed · Thu", bar: 8, hero: true },
   { muscle: "Lats", direct: 8, days: "Mon · Fri", bar: 8, hero: true },
-  { muscle: "Lateral Delts", direct: 15, days: "Mon · Tue · Wed · Fri · Sat", bar: 15, hero: true },
+  { muscle: "Lateral Delts", direct: 15, days: "Mon – Fri", bar: 15, hero: true },
   { muscle: "Mid Chest", direct: 2, days: "Mon", bar: 2 },
   { muscle: "Upper Back", direct: 6, days: "Wed · Fri", bar: 6, indirect: "plus every pulldown and the lat row" },
   { muscle: "Rear Delts", direct: 4, days: "Wed · Fri", bar: 4 },
   { muscle: "Front Delts", direct: 0, days: "—", bar: 0, indirect: "all 6 incline press sets" },
-  { muscle: "Biceps", direct: 15, days: "Mon · Tue · Wed · Fri · Sat", bar: 15, hero: true, indirect: "plus all the pulling" },
-  { muscle: "Triceps", direct: 15, days: "Mon · Tue · Wed · Fri · Sat", bar: 15, hero: true, indirect: "plus all the pressing" },
+  { muscle: "Biceps", direct: 15, days: "Mon – Fri", bar: 15, hero: true, indirect: "plus all the pulling" },
+  { muscle: "Triceps", direct: 15, days: "Mon – Fri", bar: 15, hero: true, indirect: "plus all the pressing" },
   { muscle: "Quadriceps", direct: 9, days: "Mon · Sat", bar: 9 },
   { muscle: "Hamstrings", direct: 6, days: "Wed · Sat", bar: 6 },
   { muscle: "Calves", direct: 3, days: "Sat", bar: 3 },
@@ -98,7 +98,7 @@ const weekOverview = [
   { label: "Mon", tag: "Chest", color: INK.green },
   { label: "Tue", tag: "Arms", color: INK.purple },
   { label: "Wed", tag: "Upper", color: INK.green },
-  { label: "Thu", tag: "Rest", color: INK.purple },
+  { label: "Thu", tag: "Upper", color: INK.green },
   { label: "Fri", tag: "Back", color: INK.yellow },
   { label: "Sat", tag: "Legs", color: INK.yellow },
   { label: "Sun", tag: "Rest", color: INK.purple },
@@ -326,6 +326,38 @@ function DetailBlock({ label, children }: { label: string; children: React.React
 }
 
 /** Day name in a narration box, then the session lettered in the day's ink. */
+/** Clears one day's ticks. Every day with sets has one; it stays greyed out until something is ticked. */
+function ResetButton({
+  dayName,
+  enabled,
+  onReset,
+  small = false,
+}: {
+  dayName: string
+  enabled: boolean
+  onReset: () => void
+  /** The tighter size used in the text view's day headers. */
+  small?: boolean
+}) {
+  const disabled = "disabled:pointer-events-none disabled:opacity-40"
+  return (
+    <button
+      type="button"
+      onClick={onReset}
+      disabled={!enabled}
+      aria-label={`Reset ${dayName}`}
+      className={
+        small
+          ? `inline-flex items-center gap-1 border-2 border-black bg-white px-2 py-0.5 ${display} text-lg leading-tight text-black shadow-[2px_2px_0_0_#000] transition-[transform,box-shadow] duration-150 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none motion-reduce:transition-none ${disabled}`
+          : buttonClass("sm", `shrink-0 ${disabled}`)
+      }
+    >
+      <RotateCcw className={small ? "h-3.5 w-3.5" : "h-4 w-4"} strokeWidth={3} />
+      Reset
+    </button>
+  )
+}
+
 function DayHeading({ program, children }: { program: DayProgram; children?: React.ReactNode }) {
   return (
     <div className="flex items-end justify-between gap-3">
@@ -506,12 +538,7 @@ function DaySection({
   return (
     <section className="space-y-5">
       <DayHeading program={program}>
-        {sets.some((s) => s.some(Boolean)) && (
-          <button onClick={onReset} className={buttonClass("sm", "shrink-0")}>
-            <RotateCcw className="h-4 w-4" strokeWidth={3} />
-            Reset
-          </button>
-        )}
+        <ResetButton dayName={program.eyebrow.split(" · ")[0]} enabled={sets.some((s) => s.some(Boolean))} onReset={onReset} />
       </DayHeading>
 
       {/* Progress bar */}
@@ -656,16 +683,16 @@ function TextDay({
           <span className="mt-1 block font-sans text-[13px] font-bold leading-snug tracking-normal">{program.title}</span>
         </h2>
         {total > 0 && (
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             {complete && <DoneStamp />}
-            <button
-              onClick={onReset}
-              title="Reset"
-              className={`border-2 border-black px-2 py-0.5 ${display} text-lg leading-tight tabular-nums text-black shadow-[2px_2px_0_0_#000] transition-[transform,box-shadow] duration-150 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none motion-reduce:transition-none`}
+            <span
+              className={`border-2 border-black px-2 py-0.5 ${display} text-lg leading-tight tabular-nums text-black`}
               style={{ backgroundColor: complete ? INK.green : "#fff" }}
             >
               {done}/{total}
-            </button>
+              <span className="sr-only"> sets done</span>
+            </span>
+            <ResetButton small dayName={dayName} enabled={sets.some((s) => s.some(Boolean))} onReset={onReset} />
           </div>
         )}
       </div>
@@ -844,7 +871,7 @@ export default function PersonalTrainingPage() {
           {view === "full" ? (
             <>
               <p className="max-w-xl text-base leading-relaxed text-black">
-                {weeklyWorkingSets} working sets: 4 main lifting days plus a short Tuesday arms &amp; delts session, so arms and delts train 5 days a week · 2 full rest days · no Zone 2 cardio. Chest and back are trained
+                {weeklyWorkingSets} working sets: 4 main lifting days plus short Tuesday and Thursday sessions, so arms and delts train Monday to Friday · Sunday is the full rest day · no Zone 2 cardio. Chest and back are trained
                 three times a week, with Friday and Saturday fixed as the trainer-led anchors. Tap a set to check it off — progress is
                 saved on this device.
               </p>
@@ -1067,9 +1094,10 @@ export default function PersonalTrainingPage() {
                 <SectionTitle title="Arms & Delts 5× a Week" sub="4-week block" color={INK.pink} />
               </Reveal>
               <p className={sectionIntro}>
-                3 sets each of side delts, biceps and triceps on Monday, Tuesday, Wednesday, Friday and Saturday, 1–2 reps short of
-                failure: at the end of the four lifting days, and as a 20-minute block on Tuesday. Thursday and Sunday are full rest days.
-                Biceps and triceps go from 2 to 15 direct sets a week, side delts from 9 to 15.
+                3 sets each of side delts, biceps and triceps Monday to Friday, 1–2 reps short of failure: at the end of Monday,
+                Wednesday and Friday, a 20-minute session on Tuesday, and with the upper-chest fly on Thursday. Saturday&rsquo;s leg day
+                and Sunday have no arm work, so elbows and shoulders get two days off in a row. Biceps and triceps go from 2 to 15 direct
+                sets a week, side delts from 9 to 15.
               </p>
               <Panel className="space-y-3 p-4 text-[13px] leading-relaxed">
                 <p className="font-bold">What the research says</p>

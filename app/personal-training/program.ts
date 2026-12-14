@@ -532,7 +532,7 @@ export const exercises = {
     video: "https://www.youtube.com/watch?v=Kl3LEzQ5Zqs",
   },
 
-  // ── Saturday · Legs + Chest Accessory (trainer) ──
+  // ── Saturday · Legs (trainer) ──
   legPressHighFeet: {
     name: "45-Degree Leg Press — High Foot Placement",
     img: "legPress",
@@ -622,31 +622,30 @@ export const exercises = {
     weight: "To be determined",
     video: "https://www.youtube.com/watch?v=4ZDm5EbiFI8",
   },
-  smithCalfRaise: {
-    name: "Smith Machine Standing Calf Raise",
+  legPressCalfRaise: {
+    name: "Leg Press Calf Raise",
     img: "calfRaise",
-    imgNote: "Photo shows a standing calf raise machine — same movement, done under the Smith bar",
+    imgNote: "Photo shows a standing calf raise machine — same movement, pressing the leg press sled with straight legs",
     target: "Calves",
     secondaryMuscles: [],
-    machine: "Smith Machine + Step or Plate",
-    altMachine: "Standing Calf Raise Machine",
-    setup: "Set the safety stops first. Balls of the feet on a step or plate, heels hanging free, bar across the upper back, knees straight but not locked",
+    machine: "45-Degree Leg Press",
+    altMachine: "Smith Machine Standing Calf Raise",
+    setup: "Press the sled up and release it, then slide down so only the balls of your feet are on the bottom edge of the platform, heels hanging off. Knees straight but not locked, safety handles within reach",
     sets: 3,
     reps: "10–15",
     intensity: "RIR 0–2",
-    tempo: "Rise to a full squeeze, lower over 2–3 seconds into a deep heel-down stretch, pause a beat at the bottom",
+    tempo: "Push through the balls of the feet to a full squeeze, lower over 2–3 seconds into a deep heel stretch, pause a beat at the bottom",
     rest: "60–90 sec",
     cues: [
-      "Set the Smith machine safety stops before the first rep",
-      "Pause at the bottom — no bouncing out of the stretch",
-      "Knees stay straight; don't bend them to cheat height",
-      "Calves need the full stretch more than they need the load"
+      "Same machine as the leg press — easier to set up than the Smith, and the back stays supported",
+      "Feet planted on the edge; if they start to slide, re-set before the next rep — the sled is heavy",
+      "Knees stay straight; only the ankles move, the quads don't help",
+      "Pause in the stretch at the bottom — calves need the stretch more than the load"
     ],
     muscle: "Legs" as Muscle,
-    weight: "To be determined",
-    video: "https://www.youtube.com/watch?v=SVtg-1loH4c",
+    weight: "275–310 KG",
   },
-  inclineCableFlySat: {
+  inclineCableFlyThu: {
     name: "Low-to-High Cable Fly",
     img: "inclineCableFly",
     target: "Upper Chest",
@@ -661,7 +660,7 @@ export const exercises = {
     rest: "60–90 sec",
     cues: [
       "Upper chest's third session of the week — the low-to-high arc lines up with the upper-chest fibres",
-      "Run it after the leg work so it never compromises the main lower-body lifts",
+      "First in Thursday's short session, while you're fresh — it's the only chest work that day",
       "Finish with the hands together at chin height, not at the hips",
       "Light weight, constant cable tension — never let the stack rest"
     ],
@@ -671,8 +670,8 @@ export const exercises = {
   },
 
   // ── Arms & Delts, 5 days a week (4-week block) ──
-  // 3 sets each of side delts, biceps and triceps on Mon, Tue, Wed, Fri and Sat:
-  // at the end of the lifting days, and as a short standalone session on Tuesday.
+  // 3 sets each of side delts, biceps and triceps Monday to Friday: at the end of
+  // Mon / Wed / Fri, a short session on Tuesday, and with the chest fly on Thursday.
   armsLateralRaise: {
     name: "Dumbbell Lateral Raise",
     img: "dumbbellLateralRaise",
@@ -693,6 +692,7 @@ export const exercises = {
       "Any pinch in the front of the shoulder: lighten it, or switch to the cable version"
     ],
     muscle: "Shoulders" as Muscle,
+    weight: "12.5 KG / hand",
     video: "https://www.youtube.com/watch?v=Kl3LEzQ5Zqs",
   },
   cableCurl: {
@@ -737,6 +737,7 @@ export const exercises = {
       "Sore elbows are the signal to back off, not to push through"
     ],
     muscle: "Triceps" as Muscle,
+    weight: "14 KG",
     video: "https://www.youtube.com/watch?v=1FjkhpZsaxc",
   },
 } as const
@@ -749,7 +750,7 @@ const warmupUpper = [
   exercises.shoulderMobility,
 ] as const
 
-/** Friday is shoulder/scapular mobility only — the ramp-up sets do the rest. */
+/** Shoulder/scapular mobility only (Thursday and Friday) — the ramp-up sets do the rest. */
 const warmupFriday = [
   exercises.shoulderMobility,
 ] as const
@@ -839,14 +840,16 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
   },
   thursday: {
     eyebrow: "Thursday",
-    title: "Rest & Recovery",
-    color: INK.purple,
-    warmup: [],
-    work: [],
-    recovery: {
-      note: "Let fatigue dissipate before the trainer-led back and leg sessions — no arms today either, so the biceps are fresh for Friday's pulling. Keep movement light, sleep consistent and avoid adding cardio or extra lifting just because you are not sore.",
-      short: "Rest. Walking, mobility, food, sleep — no extra workout.",
-    },
+    title: "Upper Chest + Arms & Delts",
+    color: INK.green,
+    warmup: warmupFriday,
+    safety: "Friday's heavy back session comes next: keep every set 1–2 reps short of failure, especially the curls, so the biceps aren't the weak link on the pulldowns and rows.",
+    work: [
+      exercises.inclineCableFlyThu,
+      exercises.armsLateralRaise,
+      exercises.preacherCurl,
+      exercises.tricepsPushdown,
+    ],
   },
   friday: {
     eyebrow: "Friday · Trainer",
@@ -866,20 +869,16 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
   },
   saturday: {
     eyebrow: "Saturday · Trainer",
-    title: "Legs + Chest Accessory",
+    title: "Legs",
     color: INK.yellow,
     warmup: warmupLower,
-    safety: "Set the Smith machine safety stops before the calf raises. If a foot-placement change alters your leg press range of motion or technique, adjust the load. Your trainer may reorder exercises for fatigue or equipment — keep the overall volume similar.",
+    safety: "On the leg press calf raise, keep the balls of your feet planted on the platform edge and the safety handles within reach — a foot slipping under 300 KG is the main risk. If a foot-placement change alters your leg press range of motion or technique, adjust the load. Your trainer may reorder exercises for fatigue or equipment — keep the overall volume similar.",
     work: [
       exercises.legPressHighFeet,
       exercises.legPressLowFeet,
       exercises.legCurl,
       exercises.legExtension,
-      exercises.smithCalfRaise,
-      exercises.inclineCableFlySat,
-      exercises.armsLateralRaise,
-      exercises.preacherCurl,
-      exercises.tricepsPushdown,
+      exercises.legPressCalfRaise,
     ],
   },
   sunday: {
