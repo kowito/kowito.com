@@ -93,7 +93,7 @@ const weeklyVolume = [
   { muscle: "Lats", direct: 10, days: "Mon · Fri", bar: 10, hero: true },
   { muscle: "Lateral Delts", direct: 15, days: "Mon – Fri", bar: 15, hero: true },
   { muscle: "Mid Chest", direct: 2, days: "Mon", bar: 2 },
-  { muscle: "Upper Back", direct: 6, days: "Wed · Fri", bar: 6, indirect: "plus every pulldown and the lat row" },
+  { muscle: "Upper Back", direct: 6, days: "Wed · Fri", bar: 6, indirect: "plus every pulldown" },
   { muscle: "Rear Delts", direct: 4, days: "Wed · Fri", bar: 4 },
   { muscle: "Front Delts", direct: 0, days: "—", bar: 0, indirect: "all 7 incline press sets" },
   { muscle: "Biceps", direct: 15, days: "Mon – Fri", bar: 15, hero: true, indirect: "plus all the pulling" },

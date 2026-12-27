@@ -202,7 +202,7 @@ export const exercises = {
       "Log the load you settle on"
     ],
     muscle: "Chest" as Muscle,
-    weight: "40 KG",
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=ze4JaQCcGLg",
   },
   latPulldownMon: {
@@ -293,7 +293,7 @@ export const exercises = {
       "Same machine as Saturday, so log it under the same name"
     ],
     muscle: "Legs" as Muscle,
-    weight: "To be determined",
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=4ZDm5EbiFI8",
   },
 
@@ -486,27 +486,28 @@ export const exercises = {
     weight: "50 KG",
     video: "https://www.youtube.com/watch?v=LyZH4UGdDTc",
   },
-  chestSupportedDumbbellRow: {
-    name: "Chest-Supported Dumbbell Row",
-    img: "chestSupportedDumbbellRow",
+  cablePullover: {
+    name: "Cable Pullover",
+    img: "machinePullover",
     target: "Lats",
-    secondaryMuscles: ["Upper Back", "Rear Delts"],
-    machine: "Dumbbells + Incline Bench",
-    altMachine: "Chest-Supported Row Machine",
-    setup: "Lie chest-down on a bench set to roughly 30–45°, feet braced. Dumbbells hanging at full stretch, neutral grip, elbows kept close to the body",
+    secondaryMuscles: ["Triceps", "Rear Delts"],
+    machine: "Cable Machine (high pulley, rope or straight bar)",
+    altMachine: "Machine Pullover",
+    setup: "Set the pulley at the top. Step back a pace, hinge forward slightly, arms reaching up and out in front with a soft, fixed elbow bend",
     sets: 3,
-    reps: "8–12",
-    intensity: "RIR 1–2",
-    tempo: "Row the dumbbells toward the hips, hold a beat, lower under control to a full stretch",
-    rest: "2 min",
+    reps: "10–15",
+    intensity: "RIR 0–2",
+    tempo: "Sweep the handle down in an arc to your thighs, squeeze a beat, return over 2–3 seconds to a full overhead stretch",
+    rest: "90–120 sec",
     cues: [
-      "Extra back volume without loading the lower back to stabilise it",
-      "Chest never leaves the pad — no torso english",
-      "Elbows tucked, pull toward the hips: this makes it a lat row rather than an upper-back row",
-      "Start conservative and log the load"
+      "Lat work without the biceps: your arms already train 5 days a week, so this gives the elbows a break",
+      "Arms stay nearly straight — if the elbows bend, it turns into a pushdown",
+      "Let the cable pull your arms all the way up into a full lat stretch on every rep",
+      "Ribs down; don't swing the torso to move the weight"
     ],
     muscle: "Back" as Muscle,
-    video: "https://www.youtube.com/watch?v=vmX58YYK3-8",
+    weight: "To be determined",
+    video: "https://www.youtube.com/watch?v=0RbPsrFfP0c",
   },
   dumbbellLateralRaiseFri: {
     name: "Dumbbell Lateral Raise",
@@ -552,7 +553,7 @@ export const exercises = {
       "1–2 reps in reserve; no ego sets on the stack"
     ],
     muscle: "Legs" as Muscle,
-    weight: "280–300 KG (trial)",
+    weight: "340 KG",
     video: "https://www.youtube.com/watch?v=K5n2vg3oZa4",
   },
   legPressLowFeet: {
@@ -620,7 +621,7 @@ export const exercises = {
       "Start conservative and log the load you settle on"
     ],
     muscle: "Legs" as Muscle,
-    weight: "To be determined",
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=4ZDm5EbiFI8",
   },
   legPressCalfRaise: {
@@ -668,7 +669,7 @@ export const exercises = {
       "Light weight, constant cable tension — never let the stack rest"
     ],
     muscle: "Chest" as Muscle,
-    weight: "To be determined",
+    weight: "~10 KG / side (estimate)",
     video: "https://www.youtube.com/watch?v=eQ_NBB6OBH4",
   },
 
@@ -718,6 +719,7 @@ export const exercises = {
       "Sore elbows are the signal to back off, not to push through"
     ],
     muscle: "Biceps" as Muscle,
+    weight: "30 KG",
     video: "https://www.youtube.com/watch?v=CrbTqNOlFgE",
   },
   armsOverheadExtension: {
@@ -891,7 +893,7 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
     work: [
       exercises.neutralGripLatPulldown,
       exercises.seatedCableRow,
-      exercises.chestSupportedDumbbellRow,
+      exercises.cablePullover,
       exercises.dumbbellLateralRaiseFri,
       exercises.reversePecDeck,
       exercises.cableCurl,
