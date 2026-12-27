@@ -6,13 +6,17 @@ import { Reveal } from "@/components/comic-motion"
 import {
   ArrowRight,
   Boxes,
+  ChartCandlestick,
   ExternalLink,
+  Gauge,
   Music4,
   Cpu,
   Database,
   PackageOpen,
   Layers,
   Lock,
+  PencilRuler,
+  Radio,
   TerminalSquare,
   Zap,
   Activity,
@@ -35,8 +39,7 @@ type Product = {
   color: string
   icon: ElementType
   href?: string
-  externalHref?: string
-  externalLabel?: string
+  externalLinks?: { href: string; label: string }[]
   modules?: Module[]
 }
 
@@ -67,8 +70,7 @@ const products: Product[] = [
     status: "maintained",
     color: INK.cyan,
     icon: Cpu,
-    externalHref: "https://crates.io/users/kowito",
-    externalLabel: "crates.io/users/kowito",
+    externalLinks: [{ href: "https://crates.io/users/kowito", label: "crates.io/users/kowito" }],
     modules: [
       { icon: Zap, title: "SIMD / ARM NEON", body: "Vectorised parsing paths for x86_64 and AArch64 targets." },
       { icon: Activity, title: "Zero-decode API", body: "Parse directly into typed structs with no intermediate allocations." },
@@ -86,6 +88,27 @@ const products: Product[] = [
     modules: [
       { icon: Database, title: "io_uring back-end", body: "Non-blocking I/O via Linux io_uring for minimal syscall overhead." },
       { icon: Layers, title: "Monoio runtime", body: "Tight integration with the Monoio single-threaded async executor." },
+    ],
+  },
+  {
+    id: "astroneum",
+    name: "Astroneum",
+    tagline: "Financial charting library for React",
+    description:
+      "A typed React charting library for trading apps, from candlesticks to Renko and Heikin-Ashi. It brings indicators, drawing tools, multi-chart layouts and live datafeeds in one npm package, under the MIT license with no fees and no watermark.",
+    status: "active",
+    color: INK.orange,
+    icon: ChartCandlestick,
+    externalLinks: [
+      { href: "https://kowito.github.io/astroneum/demo/", label: "Live demo" },
+      { href: "https://github.com/kowito/astroneum", label: "GitHub" },
+      { href: "https://www.npmjs.com/package/astroneum", label: "npm" },
+    ],
+    modules: [
+      { icon: Gauge, title: "WebGL2 rendering", body: "GPU-accelerated candles, with a Canvas2D fallback where WebGL2 is missing." },
+      { icon: Activity, title: "50 indicators", body: "SMA, EMA, MACD, RSI, Bollinger Bands, Ichimoku and more, plus custom plugins." },
+      { icon: PencilRuler, title: "18 drawing tools", body: "Trend lines, Fibonacci, Gann boxes, pitchforks, Elliott waves and a ruler." },
+      { icon: Radio, title: "Live datafeeds", body: "Crypto futures and Polygon.io built in, or bring your own with four methods." },
     ],
   },
 ]
@@ -115,7 +138,8 @@ export default function OpenSourcePage() {
           title="Products!" color={INK.purple} className="mb-14">
           <p className="max-w-2xl text-lg leading-relaxed">
             A vertical stack of Rust libraries — from hardware-level JSON parsing to a full web framework —
-            each layer tuned for zero-cost abstractions and real-world developer ergonomics.
+            each layer tuned for zero-cost abstractions and real-world developer ergonomics. Plus a financial
+            charting library for React.
           </p>
           <Link
             href="https://crates.io/users/kowito"
@@ -157,12 +181,12 @@ export default function OpenSourcePage() {
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-                      {product.externalHref && (
-                        <Link href={product.externalHref} target="_blank" rel="noopener noreferrer" className={buttonClass("sm")}>
+                      {product.externalLinks?.map((link) => (
+                        <Link key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={buttonClass("sm")}>
                           <ExternalLink className="h-4 w-4" strokeWidth={2.5} />
-                          {product.externalLabel}
+                          {link.label}
                         </Link>
-                      )}
+                      ))}
                       {product.href && (
                         <Link href={product.href} className={buttonClass("sm", "bg-[#FFD400]")}>
                           View details

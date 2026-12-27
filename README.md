@@ -21,7 +21,7 @@ Personal portfolio site for Kowit C. — Digital Craftsman.
 | `/diet` | Thai street food meal plan with 7-day schedule |
 | `/books` | Bookshelf — every book on the shelf in order, with covers, grouped by topic, with store links |
 | `/apple-prices` | Apple price check — pick a MacBook Pro, Mac mini or iPhone configuration and compare Apple's prices in Japan, Singapore, Hong Kong, Taiwan and China with Thailand, in baht |
-| `/opensource` | Open source work overview (Chopin, kowito-json, Monoio drivers) |
+| `/opensource` | Open source work overview (Chopin, kowito-json, Monoio drivers, Astroneum) |
 | `/opensource/chopin` | Chopin async Rust framework project page |
 | `/safe` | Safe multisig wallet: open a Safe, see balances, send, approve and complete transactions, manage owners |
 
