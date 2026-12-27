@@ -52,6 +52,20 @@ pnpm prices
 
 Exchange rates, tax refunds and country notes live in `app/apple-prices/data.ts` and are updated by hand.
 
+## Share cards
+
+Every page has its own 1200×630 card for link previews, drawn with the site's comic kit and committed as an image.
+
+```bash
+pnpm og          # redraw all cards
+pnpm og books    # only cards whose path contains "books"
+```
+
+- **Cards** (title, colours, line of text, alt text) are in `scripts/og/cards.tsx`, the drawings in `scripts/og/art.tsx`. To add a page, add an entry and run `pnpm og`.
+- **Output** is `opengraph-image.png` beside each `page.tsx`, which Next.js picks up by itself. Anutta's posts use `public/og/anutta/<slug>.png`; a post without one shares the blog's card.
+- **Needs** Chrome installed (or `CHROME_PATH`) and a connection, for the fonts.
+- **Titles and descriptions** in previews come from each page's `metadata`; the shared fields are in `lib/open-graph.ts`.
+
 ## Safe
 
 `/safe` is a whole Safe{Wallet}-style app on one static page. The Safe and the tab live in the query string, e.g. `/safe?safe=eth:0x…&tab=activity`.

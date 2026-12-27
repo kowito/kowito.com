@@ -1,8 +1,15 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { SiteFooter } from "@/components/site-footer"
 import { INK, PageTitle, Panel, SectionTitle, SiteHeader, Sticker, buttonClass, display, halftone, hardShadow, ink, tilts } from "@/components/comic"
 import { Reveal } from "@/components/comic-motion"
 import { ArrowRight, Music4, Github, ExternalLink, FileCode2 } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: "Chopin, a Web Framework for Rust",
+  description:
+    "Chopin is a high-speed, modular web framework for Rust. What I'm working on now, and where contributors can plug in.",
+}
 
 const highlights = [
   "Open source project hosted on GitHub",

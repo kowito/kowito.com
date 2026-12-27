@@ -1,5 +1,6 @@
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { readFileSync, readdirSync } from "fs"
+import { existsSync, readFileSync, readdirSync } from "fs"
 import { join } from "path"
 import { isValidElement, type CSSProperties, type ReactNode } from "react"
 import Link from "next/link"
@@ -7,6 +8,7 @@ import ReactMarkdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { ChevronLeft } from "lucide-react"
 import { INK, Panel, RED_TEXT, buttonClass, hardShadow, ink, smallShadow } from "@/components/comic"
+import { openGraph } from "@/lib/open-graph"
 import { cn } from "@/lib/utils"
 
 const CONTENT_DIR = join(process.cwd(), "app/anutta/content")
@@ -16,6 +18,22 @@ export async function generateStaticParams() {
     (f) => !f.startsWith(".") && !f.startsWith("[")
   )
   return files.map((f) => ({ slug: f }))
+}
+
+/** Titled by the post's own first heading. A post with no card in public/og yet shares the blog's. */
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const file = join(CONTENT_DIR, slug)
+  const heading = existsSync(file) ? readFileSync(file, "utf-8").match(/^#\s+(.+)$/m)?.[1] : undefined
+  if (!heading) return {}
+
+  const title = heading.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "")
+  const card = `/og/anutta/${slug}.png`
+  if (!existsSync(join(process.cwd(), "public", card))) return { title }
+  return {
+    title,
+    openGraph: { ...openGraph, type: "article", images: [{ url: card, width: 1200, height: 630, alt: title }] },
+  }
 }
 
 /* ───────────── Comic prose ───────────── */

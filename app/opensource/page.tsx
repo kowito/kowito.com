@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { SiteFooter } from "@/components/site-footer"
 import type { ElementType } from "react"
@@ -22,6 +23,12 @@ import {
   Activity,
   Server,
 } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: "Open Source",
+  description:
+    "Open source projects by Kowit C.: the Chopin web framework, kowito-json and chopin-pg for Rust, and Astroneum, a charting library for React.",
+}
 
 type Module = {
   icon: ElementType

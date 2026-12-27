@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { SiteFooter } from "@/components/site-footer"
 import {
   AlertTriangle,
@@ -34,6 +35,11 @@ import {
   tilts,
 } from "@/components/comic"
 import { Reveal } from "@/components/comic-motion"
+
+export const metadata: Metadata = {
+  title: "Thai Street Food Diet",
+  description: "A seven-day meal plan built on Thai street food: what to order, how to ask for it, and one cheat day.",
+}
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 

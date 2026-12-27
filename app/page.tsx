@@ -38,6 +38,7 @@ import {
   tilts,
 } from "@/components/comic"
 import { Reveal } from "@/components/comic-motion"
+import { openGraph } from "@/lib/open-graph"
 
 export const metadata: Metadata = {
   title: "Home",
@@ -45,6 +46,12 @@ export const metadata: Metadata = {
     "Kowit C. portfolio: software engineering work, open source projects, a Safe multisig wallet, Apple price checks, travel and books.",
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    ...openGraph,
+    title: "Kowit C. | Software Engineer, TypeScript & Rust Developer",
+    description:
+      "Software engineer with 30 years of experience building high-quality web apps, open source tools, and blockchain products with TypeScript, Rust, and Solidity.",
   },
 }
 

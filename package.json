@@ -10,6 +10,7 @@
     "dev:pages": "next build && wrangler pages dev out --d1 DB --compatibility-date 2026-11-30",
     "lint": "eslint .",
     "prices": "node scripts/fetch-apple-prices.mjs",
+    "og": "node scripts/og/render.mjs",
     "test": "vitest run"
   },
   "dependencies": {
@@ -40,10 +41,12 @@
     "@types/node": "^22.19.19",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "esbuild": "0.28.2",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.2.4",
     "postcss": "^8.5.14",
     "serve": "^14.2.6",
+    "sharp": "0.35.5",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3",
     "vitest": "5.0.5",
