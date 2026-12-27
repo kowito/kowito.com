@@ -225,7 +225,7 @@ export const exercises = {
       "Lighter than Friday; leave the heavy pulling for the trainer session"
     ],
     muscle: "Back" as Muscle,
-    weight: "45–50 KG (trial)",
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=bNmvKpJSWKM",
   },
   dumbbellLateralRaiseMon: {
@@ -410,7 +410,7 @@ export const exercises = {
       "Light load, hard squeeze"
     ],
     muscle: "Shoulders" as Muscle,
-    weight: "40 KG",
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=dC7jhEk-29A",
   },
   legCurlWed: {
@@ -433,7 +433,7 @@ export const exercises = {
       "Hips stay down; don't let the lower back lift off the pad"
     ],
     muscle: "Legs" as Muscle,
-    weight: "Based on RIR",
+    weight: "50 KG",
     note: "Seated, not lying: sitting stretches the hamstrings at the hip, and seated curls grew them about 14% versus 9% for lying curls in an MRI study. Use the lying machine only if the seated one is taken. Leg extensions are not a substitute.",
     video: "https://www.youtube.com/watch?v=Orxowest56U",
   },
@@ -599,7 +599,7 @@ export const exercises = {
       "Balances the quad-dominant pressing and protects the knees"
     ],
     muscle: "Legs" as Muscle,
-    weight: "40–45 KG",
+    weight: "50 KG",
     video: "https://www.youtube.com/watch?v=Orxowest56U",
   },
   legExtension: {
@@ -646,7 +646,7 @@ export const exercises = {
       "Twice a week now (Thursday and Saturday): 6 sets grew calves less than 12 in a trial, so 3 was too few"
     ],
     muscle: "Legs" as Muscle,
-    weight: "275–310 KG",
+    weight: "300 KG",
   },
   inclineCableFlyThu: {
     name: "Low-to-High Cable Fly",
