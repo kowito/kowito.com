@@ -42,10 +42,29 @@ const fatigueRules = [
   { when: "Friday and Saturday", then: "Keep the workload coordinated with your trainer across both days." },
   { when: "Performance declining over several sessions", then: "Review sleep, calorie intake and accumulated fatigue before changing the program." },
   { when: "Soreness or fatigue persisting", then: "Reduce accessory volume before cutting the main exercises." },
-  { when: "Weight loss stalls", then: "Check dietary adherence and the weight trend first. Do not automatically add cardio or lifting volume." },
+  { when: "Weight loss stalls", then: "Check dietary adherence and the 2–3 week trend first. If it has really stalled, add about 2,000 daily steps before cutting food further. Don't add lifting volume to burn calories." },
   { when: "Technique deteriorating or pain", then: "Stop the set. Modify the movement rather than forcing the planned load." },
   { when: "Elbows or shoulders aching", then: "Drop Tuesday's arms & delts block first. Keep the lifting-day sets and the main lifts." },
-  { when: "Every week", then: "Hold a consistent sleep schedule and an adequate sleep duration — recovery is part of the program, not an optional extra." },
+  { when: "After each 4-week block", then: "Take a light week: same weights, half the sets, 3–4 reps in reserve. Take one sooner if reps drop two sessions in a row. A week like this costs no muscle." },
+  { when: "Before a blood test", then: "Book it for the end of a light week, skip lifting for the 2 days before, and arrive well hydrated. Tell your doctor if you take creatine — hard training raises some liver and muscle markers, and creatine raises creatinine." },
+  { when: "Every night", then: "7–9 hours asleep, so about 8 in bed, on a consistent schedule. Dieting on short sleep loses more muscle and less fat." },
+]
+
+/** The research behind the program's main choices — every link is the paper's PubMed or full-text page. */
+const evidence = [
+  { change: "More sets, more growth", finding: "Growth keeps rising with weekly sets, with diminishing returns. About 10 sets per muscle a week is the ACSM's floor, not a ceiling.", sources: [{ label: "Pelland 2026", href: "https://pubmed.ncbi.nlm.nih.gov/41343037/" }, { label: "ACSM 2026", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/" }] },
+  { change: "Overhead triceps, 4 days a week", finding: "Overhead extensions grew the triceps about 40% more than the same exercise with the arm at your side (MRI).", sources: [{ label: "Maeo 2023", href: "https://pubmed.ncbi.nlm.nih.gov/35819335/" }] },
+  { change: "Incline at about 30°", finding: "Upper-chest activity peaks near 30°; past 45° the front delts take over. Incline pressing grew the upper chest more than flat.", sources: [{ label: "Rodríguez-Ridao 2020", href: "https://pubmed.ncbi.nlm.nih.gov/33049982/" }, { label: "Chaves 2020", href: "https://pubmed.ncbi.nlm.nih.gov/32922646/" }] },
+  { change: "Seated leg curls", finding: "Seated curls grew the hamstrings 14% versus 9% for lying curls (MRI).", sources: [{ label: "Maeo 2021", href: "https://pubmed.ncbi.nlm.nih.gov/33009197/" }] },
+  { change: "Leg extensions, seat reclined", finding: "The leg press barely grew the rectus femoris (+1%) while leg extensions grew it 13%. Reclining the seat grew it more.", sources: [{ label: "Kinoshita 2026", href: "https://pubmed.ncbi.nlm.nih.gov/41630124/" }, { label: "Larsen 2025", href: "https://pubmed.ncbi.nlm.nih.gov/39699974/" }] },
+  { change: "Calves twice a week, knees straight", finding: "Straight-knee raises grew the calves about 10% versus 1% seated, and 12 sets a week beat 6.", sources: [{ label: "Kinoshita 2023", href: "https://pubmed.ncbi.nlm.nih.gov/38156065/" }, { label: "Kassiano 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38684187/" }] },
+  { change: "At least 90 s rest on isolation", finding: "Resting longer than 60 s grew slightly more muscle, with no clear gain past 90 s.", sources: [{ label: "Singer 2024", href: "https://pubmed.ncbi.nlm.nih.gov/39205815/" }] },
+  { change: "Last isolation set to failure", finding: "Growth rises as sets end closer to failure, and lifters underestimate the reps they have left by about one.", sources: [{ label: "Robinson 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38970765/" }, { label: "Halperin 2022", href: "https://pubmed.ncbi.nlm.nih.gov/34542869/" }] },
+  { change: "A light week every 4 weeks", finding: "A week off in the middle of a 9-week program didn't cost any muscle.", sources: [{ label: "Coleman 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38274324/" }] },
+  { change: "A slower cut", finding: "Losing 0.7% a week kept lean mass growing; about 1% a week didn't. A deficit near 500 kcal a day wiped out lean-mass gains.", sources: [{ label: "Garthe 2011", href: "https://pubmed.ncbi.nlm.nih.gov/21558571/" }, { label: "Murphy & Koehler 2022", href: "https://pubmed.ncbi.nlm.nih.gov/34623696/" }] },
+  { change: "Protein by body weight", finding: "Gains level off near 1.6 g per kg at maintenance. A deficit raises the need, hence 2.2–2.6.", sources: [{ label: "Morton 2018", href: "https://pubmed.ncbi.nlm.nih.gov/28698222/" }] },
+  { change: "Creatine", finding: "Adds about 1 kg of lean mass on average alongside training, partly water.", sources: [{ label: "Delpino 2022", href: "https://pubmed.ncbi.nlm.nih.gov/35986981/" }] },
+  { change: "7–9 hours of sleep", finding: "The same diet on 5.5 hours of sleep lost more muscle and less fat than on 8.5 hours.", sources: [{ label: "Nedeltcheva 2010", href: "https://pubmed.ncbi.nlm.nih.gov/20921542/" }] },
 ]
 
 const weeklyReview = [
@@ -57,10 +76,10 @@ const weeklyReview = [
 ]
 
 const intensityRules = [
-  { label: "Compound exercises", value: "RIR 1–3" },
-  { label: "Isolation exercises", value: "RIR 1–2" },
+  { label: "Compound exercises", value: "RIR 1–2" },
+  { label: "Isolation exercises", value: "RIR 0–2" },
   { label: "Forced reps", value: "Avoid" },
-  { label: "Training to failure", value: "Rarely, and not on compounds" },
+  { label: "Training to failure", value: "Last isolation set only" },
 ]
 
 /**
@@ -68,30 +87,33 @@ const intensityRules = [
  * `indirect` is listed separately and never counted as a direct session.
  */
 const weeklyVolume = [
-  { muscle: "Upper Chest", direct: 8, days: "Mon · Wed · Thu", bar: 8, hero: true },
-  { muscle: "Lats", direct: 8, days: "Mon · Fri", bar: 8, hero: true },
+  { muscle: "Upper Chest", direct: 11, days: "Mon · Wed · Thu", bar: 11, hero: true },
+  { muscle: "Lats", direct: 10, days: "Mon · Fri", bar: 10, hero: true },
   { muscle: "Lateral Delts", direct: 15, days: "Mon – Fri", bar: 15, hero: true },
   { muscle: "Mid Chest", direct: 2, days: "Mon", bar: 2 },
   { muscle: "Upper Back", direct: 6, days: "Wed · Fri", bar: 6, indirect: "plus every pulldown and the lat row" },
   { muscle: "Rear Delts", direct: 4, days: "Wed · Fri", bar: 4 },
-  { muscle: "Front Delts", direct: 0, days: "—", bar: 0, indirect: "all 6 incline press sets" },
+  { muscle: "Front Delts", direct: 0, days: "—", bar: 0, indirect: "all 7 incline press sets" },
   { muscle: "Biceps", direct: 15, days: "Mon – Fri", bar: 15, hero: true, indirect: "plus all the pulling" },
   { muscle: "Triceps", direct: 15, days: "Mon – Fri", bar: 15, hero: true, indirect: "plus all the pressing" },
   { muscle: "Quadriceps", direct: 9, days: "Mon · Sat", bar: 9 },
-  { muscle: "Hamstrings", direct: 6, days: "Wed · Sat", bar: 6 },
-  { muscle: "Calves", direct: 3, days: "Sat", bar: 3 },
-  { muscle: "Glutes", direct: 0, days: "—", bar: 0, indirect: "high-foot leg press on Saturday, plus Monday's leg press" },
+  { muscle: "Hamstrings", direct: 7, days: "Wed · Sat", bar: 7 },
+  { muscle: "Calves", direct: 6, days: "Thu · Sat", bar: 6 },
+  { muscle: "Glutes", direct: 0, days: "—", bar: 0, indirect: "the high-foot leg press on Saturday" },
 ]
 
 /** The fullest row fills its bar. */
 const maxVolumeBar = Math.max(...weeklyVolume.map((v) => v.bar))
 
 const nutrition = [
-  { label: "Calories", value: "Moderate deficit, adjusted on the 2–3 week trend" },
-  { label: "Protein", value: "~190–210 g/day" },
-  { label: "Fat", value: "Enough — don't cut it excessively" },
-  { label: "Carbohydrates", value: "The remaining allowance, to fuel training" },
-  { label: "Pace", value: "0.5–1.0% body weight per week" },
+  { label: "Calories", value: "Deficit of no more than ~500 kcal/day, adjusted on the 2–3 week trend" },
+  { label: "Pace", value: "0.5–0.75% body weight per week (~0.45–0.7 kg)" },
+  { label: "Protein", value: "200–240 g/day (2.2–2.6 g per kg), ~50–60 g × 4 meals" },
+  { label: "Fat", value: "20–30% of calories" },
+  { label: "Carbohydrates", value: "The rest, with a carb + protein meal 1–3 h before training" },
+  { label: "Creatine", value: "3–5 g monohydrate, every day" },
+  { label: "Water", value: "Enough to keep urine pale, more on training days" },
+  { label: "Steps", value: "A steady daily floor, ~8–10k" },
 ]
 
 const weekOverview = [
@@ -1015,8 +1037,9 @@ export default function PersonalTrainingPage() {
                 <SectionTitle title="Intensity & Tempo" color={INK.orange} />
               </Reveal>
               <p className={sectionIntro}>
-                No mandatory 3-second eccentrics. Lower under control — roughly 2–3 seconds — but never so slowly that it costs you
-                productive load. Priority order: <em>full range of motion → stable technique → sufficient effort → progressive overload → recovery.</em>
+                No mandatory 3-second eccentrics. Lower under control: anything from 1 to 3 seconds grows muscle the same, so never go
+                so slowly that it costs you load. Use the full range and never cut off the stretched end of a rep: half reps in the
+                stretched half grow as well as full reps, while half reps in the squeezed half grow less. Priority order: <em>full range of motion → stable technique → sufficient effort → progressive overload → recovery.</em>
               </p>
               <div className="grid grid-cols-2 gap-4">
                 {intensityRules.map(({ label, value }, i) => (
@@ -1028,6 +1051,10 @@ export default function PersonalTrainingPage() {
                   </Reveal>
                 ))}
               </div>
+              <p className={footnote}>
+                Take the last set of each isolation exercise to failure. Most lifters underestimate the reps they have left by about
+                one, and a failure set recalibrates the guess. Not on Tuesday or Thursday, and never on the big compound lifts.
+              </p>
             </section>
 
             {/* Fatigue management */}
@@ -1059,8 +1086,17 @@ export default function PersonalTrainingPage() {
                 <SectionTitle title="Weekly Volume Targets" color={INK.cyan} />
               </Reveal>
               <p className={sectionIntro}>
-                Direct sets per muscle per week — {weeklyWorkingSets} in total. This is deliberately less than a high-volume program:
-                while performance keeps progressing, there is no reason to add sets.
+                Direct sets per muscle per week — {weeklyWorkingSets} in total. The{" "}
+                <a
+                  href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/"
+                  className="underline underline-offset-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ACSM&rsquo;s 2026 position stand
+                </a>{" "}
+                links more growth to 10 or more sets per muscle group a week, with gains levelling off around 18–20. Chest, back, side
+                delts and arms all get at least 10. Legs sit below 10 on purpose while cutting, with upper body the priority.
               </p>
               <Panel className="divide-y-2 divide-black">
                 {weeklyVolume.map(({ muscle, direct, days, bar, hero, indirect }) => (
@@ -1161,14 +1197,57 @@ export default function PersonalTrainingPage() {
                 ))}
               </Panel>
               <div className={`space-y-1.5 ${footnote}`}>
-                <p>The slower end of that pace is usually preferable when preserving muscle and strength is the priority.</p>
+                <p>
+                  Losing faster than about 0.75% a week, or running a deficit much bigger than 500 kcal a day, is where lean mass starts
+                  to go.
+                </p>
                 <p>Track average weekly weight, waist circumference, gym performance and recovery together — not a single body-composition reading.</p>
-                <p>Creatine, if you already use it and it suits you: daily consistency matters more than timing it around workouts.</p>
+                <p>
+                  Creatine adds 0.5–2 kg of water on the scale in the first few weeks. That isn&rsquo;t fat, so don&rsquo;t cut calories
+                  for it. Timing doesn&rsquo;t matter; taking it every day does.
+                </p>
+                <p>
+                  Caffeine (about 3 mg per kg, ~275 mg) an hour before training helps performance, but not late in the day. Keep alcohol low,
+                  and never drink heavily after training. Don&rsquo;t train fasted.
+                </p>
               </div>
               <SafetyNote>
                 If medication substantially reduces your appetite, don&rsquo;t let protein, hydration or total intake drift too low.
                 Follow your prescribing clinician&rsquo;s instructions for any medication.
               </SafetyNote>
+            </section>
+
+            {/* Research */}
+            <section className="space-y-4">
+              <Reveal>
+                <SectionTitle title="What the Research Says" color={INK.cyan} />
+              </Reveal>
+              <p className={sectionIntro}>
+                The main choices in this program and the studies behind them. Most trials are small, so treat each as a good bet, not a
+                guarantee.
+              </p>
+              <Panel className="divide-y-2 divide-black">
+                {evidence.map(({ change, finding, sources }) => (
+                  <div key={change} className="px-3 py-2.5">
+                    <div className={`${display} text-lg leading-tight text-black`}>{change}</div>
+                    <p className="mt-0.5 text-[13px] leading-relaxed text-black">
+                      {finding}{" "}
+                      <span className="text-black/60">
+                        (
+                        {sources.map((src, i) => (
+                          <React.Fragment key={src.href}>
+                            {i > 0 && "; "}
+                            <a href={src.href} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+                              {src.label}
+                            </a>
+                          </React.Fragment>
+                        ))}
+                        )
+                      </span>
+                    </p>
+                  </div>
+                ))}
+              </Panel>
             </section>
 
             {/* Weekly review */}
