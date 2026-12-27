@@ -21,7 +21,7 @@ import {
   tilts,
 } from "@/components/comic"
 import { Reveal } from "@/components/comic-motion"
-import { AlertTriangle, Check, ChevronRight, Dumbbell, Heart, Moon, NotebookPen, Play, RotateCcw, Target, Utensils } from "lucide-react"
+import { AlertTriangle, Check, ChevronRight, Dumbbell, Footprints, Heart, Moon, NotebookPen, Play, RotateCcw, Target, Utensils } from "lucide-react"
 import { dayKeys, dayPrograms, type DayKey, type DayProgram, type Exercise } from "./program"
 
 /** Shared targets for every Zone 2 session — effort-based, not a fixed treadmill prescription. */
@@ -44,6 +44,7 @@ const fatigueRules = [
   { when: "Soreness or fatigue persisting", then: "Reduce accessory volume before cutting the main exercises." },
   { when: "Weight loss stalls", then: "Check dietary adherence and the 2–3 week trend first. If it has really stalled, add about 2,000 daily steps before cutting food further. Don't add lifting volume to burn calories." },
   { when: "Technique deteriorating or pain", then: "Stop the set. Modify the movement rather than forcing the planned load." },
+  { when: "Legs flat on Saturday", then: "Shorten or skip Thursday's walk first. It's there for heart health and fat loss, not leg growth." },
   { when: "Elbows or shoulders aching", then: "Drop Tuesday's arms & delts block first. Keep the lifting-day sets and the main lifts." },
   { when: "After each 4-week block", then: "Take a light week: same weights, half the sets, 3–4 reps in reserve. Take one sooner if reps drop two sessions in a row. A week like this costs no muscle." },
   { when: "Before a blood test", then: "Book it for the end of a light week, skip lifting for the 2 days before, and arrive well hydrated. Tell your doctor if you take creatine — hard training raises some liver and muscle markers, and creatine raises creatinine." },
@@ -60,9 +61,10 @@ const evidence = [
   { change: "Calves twice a week, knees straight", finding: "Straight-knee raises grew the calves about 10% versus 1% seated, and 12 sets a week beat 6.", sources: [{ label: "Kinoshita 2023", href: "https://pubmed.ncbi.nlm.nih.gov/38156065/" }, { label: "Kassiano 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38684187/" }] },
   { change: "At least 90 s rest on isolation", finding: "Resting longer than 60 s grew slightly more muscle, with no clear gain past 90 s.", sources: [{ label: "Singer 2024", href: "https://pubmed.ncbi.nlm.nih.gov/39205815/" }] },
   { change: "Last isolation set to failure", finding: "Growth rises as sets end closer to failure, and lifters underestimate the reps they have left by about one.", sources: [{ label: "Robinson 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38970765/" }, { label: "Halperin 2022", href: "https://pubmed.ncbi.nlm.nih.gov/34542869/" }] },
+  { change: "Easy incline walk, twice a week", finding: "Adding cardio to lifting didn't reduce muscle growth overall. Interference showed up mainly with frequent, long or running-based cardio. Walking wasn't tested directly, but a short, easy walk is lower-impact than anything that was.", sources: [{ label: "Schumann 2022", href: "https://pubmed.ncbi.nlm.nih.gov/34757594/" }, { label: "Wilson 2012", href: "https://pubmed.ncbi.nlm.nih.gov/22002517/" }] },
   { change: "A light week every 4 weeks", finding: "A week off in the middle of a 9-week program didn't cost any muscle.", sources: [{ label: "Coleman 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38274324/" }] },
-  { change: "A slower cut", finding: "Losing 0.7% a week kept lean mass growing; about 1% a week didn't. A deficit near 500 kcal a day wiped out lean-mass gains.", sources: [{ label: "Garthe 2011", href: "https://pubmed.ncbi.nlm.nih.gov/21558571/" }, { label: "Murphy & Koehler 2022", href: "https://pubmed.ncbi.nlm.nih.gov/34623696/" }] },
-  { change: "Protein by body weight", finding: "Gains level off near 1.6 g per kg at maintenance. A deficit raises the need, hence 2.2–2.6.", sources: [{ label: "Morton 2018", href: "https://pubmed.ncbi.nlm.nih.gov/28698222/" }] },
+  { change: "Pace matched to body fat", finding: "Lose 0.5–1% of body weight a week. Lean athletes losing 0.7% a week kept building lean mass while about 1% didn't, so the leaner you get, the slower to go.", sources: [{ label: "Helms 2014", href: "https://pubmed.ncbi.nlm.nih.gov/24864135/" }, { label: "Garthe 2011", href: "https://pubmed.ncbi.nlm.nih.gov/21558571/" }, { label: "Murphy & Koehler 2022", href: "https://pubmed.ncbi.nlm.nih.gov/34623696/" }] },
+  { change: "High protein while cutting", finding: "Gains level off near 1.6 g per kg at maintenance, but a deficit raises the need. In a 40% deficit with hard training, 2.4 g per kg built 1.2 kg of lean mass versus 0.1 kg on 1.2 g per kg.", sources: [{ label: "Morton 2018", href: "https://pubmed.ncbi.nlm.nih.gov/28698222/" }, { label: "Longland 2016", href: "https://pubmed.ncbi.nlm.nih.gov/26817506/" }] },
   { change: "Creatine", finding: "Adds about 1 kg of lean mass on average alongside training, partly water.", sources: [{ label: "Delpino 2022", href: "https://pubmed.ncbi.nlm.nih.gov/35986981/" }] },
   { change: "7–9 hours of sleep", finding: "The same diet on 5.5 hours of sleep lost more muscle and less fat than on 8.5 hours.", sources: [{ label: "Nedeltcheva 2010", href: "https://pubmed.ncbi.nlm.nih.gov/20921542/" }] },
 ]
@@ -106,8 +108,8 @@ const weeklyVolume = [
 const maxVolumeBar = Math.max(...weeklyVolume.map((v) => v.bar))
 
 const nutrition = [
-  { label: "Calories", value: "Deficit of no more than ~500 kcal/day, adjusted on the 2–3 week trend" },
-  { label: "Pace", value: "0.5–0.75% body weight per week (~0.45–0.7 kg)" },
+  { label: "Calories", value: "Deficit of ~500–750 kcal/day for now, smaller as you get leaner — adjusted on the 2–3 week trend" },
+  { label: "Pace", value: "0.7–1% body weight per week for now (~0.65–0.9 kg)" },
   { label: "Protein", value: "200–240 g/day (2.2–2.6 g per kg), ~50–60 g × 4 meals" },
   { label: "Fat", value: "20–30% of calories" },
   { label: "Carbohydrates", value: "The rest, with a carb + protein meal 1–3 h before training" },
@@ -334,6 +336,18 @@ function SafetyNote({ children, className = "" }: { children: React.ReactNode; c
     <div className={`flex items-start gap-2 border-2 border-black px-3 py-2 shadow-[2px_2px_0_0_#000] ${className}`} style={{ backgroundColor: INK.yellow }}>
       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2.5} />
       <p className="text-[13px] leading-snug text-black">{children}</p>
+    </div>
+  )
+}
+
+/** Easy cardio after the lifting — cyan, so it never reads as a warning. */
+function CardioNote({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-2 border-2 border-black px-3 py-2 shadow-[2px_2px_0_0_#000]" style={{ backgroundColor: INK.cyan }}>
+      <Footprints className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2.5} />
+      <p className="text-[13px] leading-snug text-black">
+        <b>After the lifting:</b> {children}
+      </p>
     </div>
   )
 }
@@ -579,6 +593,7 @@ function DaySection({
 
       {program.recovery && <p className={sectionIntro}>{program.recovery.note}</p>}
       {program.safety && <SafetyNote>{program.safety}</SafetyNote>}
+      {program.cardio && <CardioNote>{program.cardio}</CardioNote>}
 
       {/* Warm-up — collapsed into one block */}
       {offset > 0 && (
@@ -720,10 +735,11 @@ function TextDay({
       </div>
 
       <div className="divide-y-2 divide-dashed divide-black/30">
-        {(recovery || program.safety || warmup.length > 0) && (
+        {(recovery || program.safety || program.cardio || warmup.length > 0) && (
           <div className="space-y-2 px-3 py-2.5">
             {recovery && <p className="text-sm font-bold leading-snug text-black">{recovery.short}</p>}
             {program.safety && <SafetyNote>{program.safety}</SafetyNote>}
+            {program.cardio && <CardioNote>{program.cardio}</CardioNote>}
             {warmup.length > 0 && (
               <p className="text-[12px] leading-relaxed text-black/70">
                 <b className="text-black">Warm-up</b> · {warmup.map((e) => e.name.replace(/\s*\(.*\)$/, "")).join(" · ")}
@@ -893,7 +909,7 @@ export default function PersonalTrainingPage() {
           {view === "full" ? (
             <>
               <p className="max-w-xl text-base leading-relaxed text-black">
-                {weeklyWorkingSets} working sets: 4 main lifting days plus short Tuesday and Thursday sessions, so arms and delts train Monday to Friday · Sunday is the full rest day · no Zone 2 cardio. Chest and back are trained
+                {weeklyWorkingSets} working sets: 4 main lifting days plus short Tuesday and Thursday sessions, so arms and delts train Monday to Friday · Sunday is the full rest day · two easy incline walks (Tuesday, Thursday). Chest and back are trained
                 three times a week, with Friday and Saturday fixed as the trainer-led anchors. Tap a set to check it off — progress is
                 saved on this device.
               </p>
@@ -908,7 +924,7 @@ export default function PersonalTrainingPage() {
             </>
           ) : (
             <p className="text-sm font-bold leading-relaxed text-black">
-              {weeklyWorkingSets}{" "}working sets · 4 lifting days + arms &amp; delts 5×/week · Fri &amp; Sat trainer
+              {weeklyWorkingSets}{" "}working sets · 4 lifting days + arms &amp; delts 5×/week · 2 incline walks · Fri &amp; Sat trainer
             </p>
           )}
 
@@ -1198,8 +1214,13 @@ export default function PersonalTrainingPage() {
               </Panel>
               <div className={`space-y-1.5 ${footnote}`}>
                 <p>
-                  Losing faster than about 0.75% a week, or running a deficit much bigger than 500 kcal a day, is where lean mass starts
-                  to go.
+                  The more fat there is to lose, the faster you can lose it without losing muscle. Slow down to 0.5–0.75% a week once
+                  you&rsquo;re much leaner (roughly under 20–25% body fat on the same scan device), or sooner if your lifts start
+                  dropping.
+                </p>
+                <p>
+                  Body-composition scales are good for trends, not single readings: scan on the same device, at the same time of day,
+                  under the same conditions, every 4–6 weeks.
                 </p>
                 <p>Track average weekly weight, waist circumference, gym performance and recovery together — not a single body-composition reading.</p>
                 <p>

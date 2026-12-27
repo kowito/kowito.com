@@ -810,6 +810,8 @@ export type DayProgram = {
   rampUp?: string
   /** Safety constraint shown prominently in both views. */
   safety?: string
+  /** Easy cardio done after the lifting, shown in both views. */
+  cardio?: string
   /** Rest-day guidance. With no work it replaces the exercise list; with work it sits above it. */
   recovery?: {
     /** Zone 2 duration — omit for a full rest day. */
@@ -844,9 +846,10 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
     warmup: [],
     work: armsBlock,
     recovery: {
-      note: "Only the 20-minute arms & delts block below — everything else rests. Keep every set 1–2 reps short of failure so it doesn't cost Wednesday's session. Then walking, mobility, food and sleep.",
-      short: "Arms & delts only (~20 min). Everything else rests.",
+      note: "Only the 20-minute arms & delts block below, then the incline walk — everything else rests. Keep every set 1–2 reps short of failure so it doesn't cost Wednesday's session. Then walking, mobility, food and sleep.",
+      short: "Arms & delts (~20 min), then the incline walk. Everything else rests.",
     },
+    cardio: "20–30 min incline walk on the treadmill: a pace you can still talk at, effort 3–4 out of 10. No holding the rails.",
   },
   wednesday: {
     eyebrow: "Wednesday",
@@ -869,6 +872,7 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
     title: "Upper Chest, Arms & Delts + Calves",
     color: INK.green,
     warmup: warmupFriday,
+    cardio: "20–30 min incline walk on the treadmill: a pace you can still talk at, effort 3–4 out of 10. Keep it easy — Saturday is leg day.",
     safety: "Friday's heavy back session comes next: keep every set 1–2 reps short of failure, especially the curls, so the biceps aren't the weak link on the pulldowns and rows. On the leg press calf raise, keep the balls of your feet planted on the platform edge and the safety handles within reach.",
     work: [
       exercises.inclineCableFlyThu,
