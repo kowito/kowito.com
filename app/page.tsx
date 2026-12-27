@@ -16,6 +16,7 @@ import {
   PackageOpen,
   Vault,
   Check,
+  ChartCandlestick,
   Apple,
   Earth,
   Library,
@@ -350,15 +351,17 @@ export default function Home() {
             <Reveal className="space-y-4">
               <SectionTitle title="Public Work!" sub="Open Source" color={INK.purple} />
               <p className="max-w-2xl leading-relaxed">
-                I build Rust-first open source tooling, publish crates, and maintain public repos with practical docs,
-                issue triage, and iterative releases. My focus is shipping useful developer workflows, not just demos.
+                I build Rust-first open source tooling and a React charting library, publish crates and npm packages,
+                and maintain public repos with practical docs, issue triage, and iterative releases. My focus is
+                shipping useful developer workflows, not just demos.
               </p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               {[
-                { item: { href: "https://crates.io/users/kowito", external: true, icon: PackageOpen, title: "crates.io Profile", body: "crates.io/users/kowito", color: INK.cyan }, tilt: "-rotate-1" },
-                { item: { href: "/opensource/chopin", icon: Music4, title: "Chopin", body: "Dedicated project page", color: INK.purple }, tilt: "rotate-1" },
+                { item: { href: "/opensource/chopin", icon: Music4, title: "Chopin", body: "Modular web framework for Rust", color: INK.purple }, tilt: "-rotate-1" },
+                { item: { href: "/opensource#astroneum", icon: ChartCandlestick, title: "Astroneum", body: "Financial charts for React", color: INK.orange }, tilt: "rotate-1" },
+                { item: { href: "https://crates.io/users/kowito", external: true, icon: PackageOpen, title: "crates.io", body: "All my published Rust crates", color: INK.cyan }, tilt: "-rotate-1" },
               ].map(({ item, tilt }) => (
                 <Reveal key={item.href}>
                   <LinkCard item={item} tilt={tilt} />

@@ -167,7 +167,7 @@ export default function OpenSourcePage() {
             const status = statusLabel[product.status]
             return (
               <Reveal key={product.id}>
-                <article className={`overflow-hidden bg-white ${ink} shadow-[8px_8px_0_0_#000] ${i % 2 ? "rotate-[0.4deg]" : "-rotate-[0.4deg]"}`}>
+                <article id={product.id} className={`scroll-mt-6 overflow-hidden bg-white ${ink} shadow-[8px_8px_0_0_#000] ${i % 2 ? "rotate-[0.4deg]" : "-rotate-[0.4deg]"}`}>
                   {/* Product header, printed in the product's ink */}
                   <div
                     className="flex flex-col gap-4 border-b-[3px] border-black p-5 sm:flex-row sm:items-center sm:justify-between md:px-7"
