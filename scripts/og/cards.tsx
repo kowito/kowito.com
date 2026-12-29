@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { books } from "@/app/books/data";
 import { Caption, INK, display, halftone, lettering } from "@/components/comic";
 import {
+  Candles,
   Covers,
   Crates,
   Devices,
@@ -91,7 +92,7 @@ export const cards: Card[] = [
         items={[
           { name: "Chopin", note: "Web framework for Rust", icon: Music4, color: INK.purple },
           { name: "kowito-json", note: "SIMD JSON parsing", icon: Cpu, color: INK.cyan },
-          { name: "chopin-pg", note: "io_uring PostgreSQL driver", icon: Server, color: INK.green },
+          { name: "chopin-pg", note: "Thread-per-core PostgreSQL", icon: Server, color: INK.green },
           { name: "Astroneum", note: "Financial charts for React", icon: ChartCandlestick, color: INK.orange },
         ]}
       />
@@ -109,6 +110,18 @@ export const cards: Card[] = [
     backdrop: INK.orange,
     art: <Piano />,
     alt: "Chopin, a web framework for Rust: comic-book piano keys with notes flying off them.",
+  },
+  {
+    out: "app/opensource/astroneum/opengraph-image.png",
+    path: "/opensource/astroneum",
+    kicker: "Open source",
+    title: ["Astroneum"],
+    size: 124,
+    color: INK.orange,
+    sub: "Financial charts for React.",
+    backdrop: INK.cyan,
+    art: <Candles />,
+    alt: "Astroneum, a charting library for React: a comic-book candlestick chart climbing to the right.",
   },
   {
     out: "app/apple-prices/opengraph-image.png",

@@ -9,25 +9,21 @@ import {
   abroad,
   chipLabel,
   configPrice,
-  countries,
   defaultPick,
   devices,
   groupLabels,
   optionLabel,
   sizeLabel,
-  THAI_IMPORT_VAT,
   THAI_VAT_PERCENT,
   variantName,
   variantNotes,
   variants,
   type Country,
   type Device,
-  type OptionGroup,
   type Picks,
   type Variant,
 } from "./data";
-
-type Mode = "shelf" | "refund" | "landed";
+import { baht, diffFromThai, groupsOf, percent, specChips, thai, thbPrice, type Mode } from "./pricing";
 
 type Selection = { variantId: string; picks: Picks };
 
@@ -51,41 +47,10 @@ const modes: { id: Mode; label: string; short: string; icon: LucideIcon; blurb: 
   },
 ];
 
-const thai = countries.find((c) => c.code === "TH")!;
-
 const variantById = (id: string) => variants.find((v) => v.id === id)!;
-
-const groupsOf = (v: Variant) => Object.keys(v.options) as OptionGroup[];
-
-/** Price in baht under the chosen mode, or null when that store doesn't sell the configuration. */
-function thbPrice(v: Variant, picks: Picks, country: Country, mode: Mode): number | null {
-  const local = configPrice(v, picks, country.code);
-  if (local == null) return null;
-  const shelf = local * country.thbPerUnit;
-  if (country.code === "TH" || mode === "shelf") return shelf;
-  const refunded = shelf * (1 - country.touristRefund);
-  // Customs values the goods at the receipt price; the tourist refund only arrives after departure.
-  return mode === "refund" ? refunded : refunded + shelf * THAI_IMPORT_VAT;
-}
-
-/** Difference from the Thai price as a fraction: -0.08 means 8% cheaper than Thailand. */
-function diffFromThai(v: Variant, picks: Picks, country: Country, mode: Mode): number | null {
-  const there = thbPrice(v, picks, country, mode);
-  const home = thbPrice(v, picks, thai, mode);
-  if (there == null || home == null) return null;
-  return there / home - 1;
-}
-
-const baht = (n: number) => `฿${Math.round(n).toLocaleString("en-US")}`;
 
 const local = (n: number, country: Country) =>
   `${country.symbol}${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-
-const percent = (d: number) => {
-  const p = Math.round(d * 100);
-  if (p === 0) return "±0%";
-  return `${p > 0 ? "+" : "−"}${Math.abs(p)}%`;
-};
 
 /**
  * Diverging scale: a cyan arm for cheaper than Thailand, a red arm for pricier, and a pale grey
@@ -113,16 +78,6 @@ const poles = { cheaper: "#009FD6", same: "#C8C8C8", pricier: INK.red };
 const markFor = (d: number) => (d <= -0.02 ? poles.cheaper : d >= 0.02 ? poles.pricier : poles.same);
 
 const isWide = (v: Variant) => v.size === "16inch" || v.chip === "iphoneduo";
-
-/** Chips describing a configuration, e.g. ["24GB memory", "1TB SSD", "Standard display"]. */
-function specChips(v: Variant, picks: Picks) {
-  return groupsOf(v).map((g) => {
-    const label = optionLabel(g, picks[g] ?? defaultPick(v, g));
-    if (g === "memory") return `${label} memory`;
-    if (g === "storage" && v.device !== "iphone") return `${label} SSD`;
-    return label;
-  });
-}
 
 /** Moves to another variant, keeping each pick the new variant also offers. */
 function switchVariant(v: Variant, picks: Picks): Selection {

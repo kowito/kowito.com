@@ -39,12 +39,14 @@ import {
   tilts,
 } from "@/components/comic"
 import { Reveal } from "@/components/comic-motion"
+import { JsonLd } from "@/components/json-ld"
 import { openGraph } from "@/lib/open-graph"
+import { person, website } from "@/lib/structured-data"
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: { absolute: "Kowit C. | Software Engineer in Bangkok (Rust, TypeScript, Solidity)" },
   description:
-    "Kowit C. portfolio: software engineering work, open source projects, a Safe multisig wallet, Apple price checks, travel and books.",
+    "Kowit C. is a software engineer in Bangkok with 30 years of experience. Open source for Rust and React, a Safe multisig wallet app, Apple price checks, travel and books.",
   alternates: {
     canonical: "/",
   },
@@ -195,6 +197,7 @@ function SpeechBubble({ children, className = "" }: { children: React.ReactNode;
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden">
+      <JsonLd graph={[person, website]} />
       <SiteHeader
         className="max-w-5xl"
         back={false}
@@ -261,6 +264,24 @@ export default function Home() {
                 </p>
               </div>
             </SpeechBubble>
+
+            {/* The jokes above don't travel well, so here are the plain facts for anyone (or anything) quoting this page. */}
+            <div className="max-w-3xl space-y-3">
+              <Caption className="-rotate-1">Seriously, though</Caption>
+              <p className="text-lg leading-relaxed">
+                Kowit C. (also known as Kowito) is a software engineer in Bangkok, Thailand, with 30 years of experience
+                building web apps, open source tools and blockchain products, mostly in TypeScript, Rust and Solidity.
+                Current open source projects include{" "}
+                <Link href="/opensource/chopin" className="font-bold underline decoration-2 underline-offset-4">
+                  Chopin
+                </Link>
+                , a web framework for Rust, and{" "}
+                <Link href="/opensource/astroneum" className="font-bold underline decoration-2 underline-offset-4">
+                  Astroneum
+                </Link>
+                , a financial charting library for React.
+              </p>
+            </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {interests.map((item, i) => (
@@ -360,7 +381,7 @@ export default function Home() {
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               {[
                 { item: { href: "/opensource/chopin", icon: Music4, title: "Chopin", body: "Modular web framework for Rust", color: INK.purple }, tilt: "-rotate-1" },
-                { item: { href: "/opensource#astroneum", icon: ChartCandlestick, title: "Astroneum", body: "Financial charts for React", color: INK.orange }, tilt: "rotate-1" },
+                { item: { href: "/opensource/astroneum", icon: ChartCandlestick, title: "Astroneum", body: "Financial charts for React", color: INK.orange }, tilt: "rotate-1" },
                 { item: { href: "https://crates.io/users/kowito", external: true, icon: PackageOpen, title: "crates.io", body: "All my published Rust crates", color: INK.cyan }, tilt: "-rotate-1" },
               ].map(({ item, tilt }) => (
                 <Reveal key={item.href}>

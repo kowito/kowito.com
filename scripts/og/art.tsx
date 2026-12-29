@@ -144,6 +144,46 @@ export function Crates({ items }: { items: { name: string; note: string; icon: L
   );
 }
 
+/* ── Astroneum ── */
+
+export function Candles() {
+  // [wick top, body top, body bottom, wick bottom], in drawing units from the top.
+  const candles = [
+    [330, 370, 450, 480],
+    [300, 330, 400, 440],
+    [310, 340, 420, 455],
+    [220, 250, 370, 400],
+    [170, 200, 280, 310],
+    [180, 215, 290, 330],
+    [80, 110, 240, 270],
+  ];
+  const falling = [2, 5];
+  return (
+    <Drawing>
+      <g transform="rotate(-3 280 295)">
+        <Shadowed by={14}>
+          <rect x="6" y="40" width="548" height="500" fill="#fff" {...line} strokeWidth={8} />
+        </Shadowed>
+        {[140, 240, 340, 440].map((y) => (
+          <path key={y} d={`M14 ${y} H546`} stroke={BLACK} strokeOpacity="0.18" strokeWidth={4} strokeDasharray="14 12" />
+        ))}
+        {candles.map(([high, top, bottom, low], i) => {
+          const x = 40 + i * 71;
+          return (
+            <g key={x}>
+              <path d={`M${x + 23} ${high} V${low}`} {...line} />
+              <rect x={x} y={top} width="46" height={bottom - top} fill={falling.includes(i) ? INK.red : INK.green} {...line} />
+              <rect x={x} y={top} width="46" height={bottom - top} fill="url(#dots)" />
+            </g>
+          );
+        })}
+        <path d="M34 478 C140 440 210 450 290 370 S430 280 526 190" fill="none" stroke={BLACK} strokeWidth={17} strokeLinecap="round" />
+        <path d="M34 478 C140 440 210 450 290 370 S430 280 526 190" fill="none" stroke={INK.yellow} strokeWidth={7} strokeLinecap="round" />
+      </g>
+    </Drawing>
+  );
+}
+
 /* ── Chopin ── */
 
 function Note({ x, y, color, flip, pair }: { x: number; y: number; color: string; flip?: boolean; pair?: boolean }) {

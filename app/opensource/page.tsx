@@ -4,6 +4,8 @@ import { SiteFooter } from "@/components/site-footer"
 import type { ElementType } from "react"
 import { INK, PageTitle, SiteHeader, Sticker, buttonClass, display, halftone, hardShadow, ink, tilts } from "@/components/comic"
 import { Reveal } from "@/components/comic-motion"
+import { JsonLd } from "@/components/json-ld"
+import { breadcrumbs, projects, softwareSourceCode } from "@/lib/structured-data"
 import {
   ArrowRight,
   Boxes,
@@ -12,6 +14,7 @@ import {
   Gauge,
   Music4,
   Cpu,
+  Cable,
   Database,
   PackageOpen,
   Layers,
@@ -63,8 +66,8 @@ const products: Product[] = [
     href: "/opensource/chopin",
     modules: [
       { icon: Layers, title: "chopin-core", body: "High-performance HTTP engine, router, and middleware pipeline." },
-      { icon: Lock, title: "chopin-auth", body: "Fine-grained RBAC, session management, and JWT integration." },
-      { icon: Database, title: "chopin-orm", body: "Lightweight, type-safe async database abstraction layer." },
+      { icon: Lock, title: "chopin-auth", body: "JWT login, password hashing, role checks and OAuth scopes." },
+      { icon: Database, title: "chopin-orm", body: "Type-safe models, queries and migrations for PostgreSQL." },
       { icon: TerminalSquare, title: "chopin-cli", body: "Project scaffolding and developer productivity tooling." },
     ],
   },
@@ -86,15 +89,16 @@ const products: Product[] = [
   {
     id: "chopin-pg",
     name: "chopin-pg",
-    tagline: "io_uring async PostgreSQL driver",
+    tagline: "Thread-per-core PostgreSQL driver for Rust",
     description:
-      "A high-concurrency PostgreSQL driver built on the Monoio io_uring runtime. Eliminates blocking I/O overhead in the database-to-application pipeline by exploiting modern Linux kernel async I/O primitives for near-zero-cost data access.",
+      "A synchronous, non-blocking PostgreSQL driver, and the one Chopin uses. It's built for servers that run one worker per CPU core: each worker keeps its own connection pool, so there are no locks to share and no async runtime to pull in.",
     status: "beta",
     color: INK.green,
     icon: Server,
+    externalLinks: [{ href: "https://crates.io/crates/chopin-pg", label: "crates.io" }],
     modules: [
-      { icon: Database, title: "io_uring back-end", body: "Non-blocking I/O via Linux io_uring for minimal syscall overhead." },
-      { icon: Layers, title: "Monoio runtime", body: "Tight integration with the Monoio single-threaded async executor." },
+      { icon: Cable, title: "Per-worker pools", body: "Each worker owns its connections, with checkout timeouts and automatic reconnects." },
+      { icon: Database, title: "Real PostgreSQL features", body: "Prepared statements, transactions, bulk COPY and LISTEN/NOTIFY." },
     ],
   },
   {
@@ -106,10 +110,10 @@ const products: Product[] = [
     status: "active",
     color: INK.orange,
     icon: ChartCandlestick,
+    href: "/opensource/astroneum",
     externalLinks: [
       { href: "https://kowito.github.io/astroneum/demo/", label: "Live demo" },
       { href: "https://github.com/kowito/astroneum", label: "GitHub" },
-      { href: "https://www.npmjs.com/package/astroneum", label: "npm" },
     ],
     modules: [
       { icon: Gauge, title: "WebGL2 rendering", body: "GPU-accelerated candles, with a Canvas2D fallback where WebGL2 is missing." },
@@ -130,6 +134,7 @@ const statusLabel: Record<Product["status"], { label: string; color: string }> =
 export default function OpenSourcePage() {
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden">
+      <JsonLd graph={[...Object.values(projects).map(softwareSourceCode), breadcrumbs({ name: "Open Source", path: "/opensource" })]} />
       <SiteHeader className="max-w-4xl" />
 
       <main className="container mx-auto flex-1 max-w-4xl px-4 pb-24">

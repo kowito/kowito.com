@@ -22,6 +22,7 @@ const groups: { title: string; color: string; links: FooterLink[] }[] = [
     links: [
       { href: "/opensource", label: "All projects" },
       { href: "/opensource/chopin", label: "Chopin" },
+      { href: "/opensource/astroneum", label: "Astroneum" },
       { href: "https://crates.io/users/kowito", label: "crates.io", external: true },
     ],
   },

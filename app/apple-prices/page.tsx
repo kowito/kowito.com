@@ -19,6 +19,8 @@ import {
   XCircle,
   type LucideIcon,
 } from "lucide-react";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbs, priceDataset } from "@/lib/structured-data";
 import { Comparison } from "./comparison";
 import {
   abroad,
@@ -32,6 +34,7 @@ import {
   type Country,
   type RefundStatus,
 } from "./data";
+import { ShortAnswer } from "./short-answer";
 
 export const metadata: Metadata = {
   title: "Apple Prices in Asia",
@@ -117,6 +120,12 @@ const formula: { icon: LucideIcon; label: string; op?: string }[] = [
 export default function ApplePricesPage() {
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden">
+      <JsonLd
+        graph={[
+          priceDataset(priceDate, countries.map((c) => c.name)),
+          breadcrumbs({ name: "Apple Prices in Asia", path: "/apple-prices" }),
+        ]}
+      />
       <SiteHeader className="max-w-5xl" />
 
       <main className="container mx-auto max-w-5xl flex-1 px-4 pb-20">
@@ -138,7 +147,7 @@ export default function ApplePricesPage() {
           <div className="flex flex-wrap gap-2.5 pt-1">
             <Sticker color={INK.cyan} className="-rotate-1 px-2.5 py-1 text-xs">
               <CalendarDays className="h-3.5 w-3.5" strokeWidth={2.5} />
-              Prices as of {formatDate(priceDate)}
+              Prices as of <time dateTime={priceDate}>{formatDate(priceDate)}</time>
             </Sticker>
             <Sticker className="rotate-1 px-2.5 py-1 text-xs">
               <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -148,6 +157,8 @@ export default function ApplePricesPage() {
         </PageTitle>
 
         <Comparison />
+
+        <ShortAnswer formatDate={formatDate} />
 
         {/* Country notes */}
         <section className="mt-20 space-y-7">
