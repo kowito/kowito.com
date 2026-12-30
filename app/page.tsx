@@ -9,6 +9,7 @@ import {
   Globe,
   Video,
   Coffee,
+  Dumbbell,
   Wrench,
   Coins,
   Boxes,
@@ -63,9 +64,18 @@ type InterestItem = {
   color: string
   title: string
   body: string
+  /** Links the whole card to a page and gives it a row of its own. */
+  link?: { href: string; label: string }
 }
 
 const interests: InterestItem[] = [
+  {
+    icon: Dumbbell,
+    color: INK.yellow,
+    title: "Gym Rat",
+    body: "At the gym almost every day, picking up heavy things and putting them back exactly where I found them.",
+    link: { href: "/personal-training", label: "See my program" },
+  },
   {
     icon: Coins,
     color: INK.purple,
@@ -168,8 +178,9 @@ function LinkCard({ item, tilt }: { item: LinkCardItem; tilt: string }) {
 /** A colour-blocked panel: the interest's ink and icon on top, the punchline underneath. */
 function InterestCard({ item, index }: { item: InterestItem; index: number }) {
   const Icon = item.icon
-  return (
-    <div className={`group h-full bg-white ${ink} ${hardShadow} ${tilts[index % tilts.length]} ${lift}`}>
+  const panel = `group block h-full bg-white ${ink} ${hardShadow} ${lift}`
+  const content = (
+    <>
       <div
         className="flex items-center gap-2 border-b-[3px] border-black px-3 py-2"
         style={{ backgroundColor: item.color, ...halftone("rgba(0,0,0,0.14)", 6) }}
@@ -179,8 +190,25 @@ function InterestCard({ item, index }: { item: InterestItem; index: number }) {
         </span>
         <h3 className={`${display} text-xl leading-none`}>{item.title}</h3>
       </div>
-      <p className="px-3 py-2.5 text-sm leading-snug">{item.body}</p>
-    </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-2.5 text-sm leading-snug">
+        <p>{item.body}</p>
+        {item.link && (
+          <span className="inline-flex items-center gap-1.5 font-bold underline decoration-2 underline-offset-4">
+            {item.link.label}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={3} />
+          </span>
+        )}
+      </div>
+    </>
+  )
+
+  // Wide panels get a gentler tilt: the usual one lifts their far corner too much.
+  return item.link ? (
+    <Link href={item.link.href} className={`${panel} -rotate-[0.5deg]`}>
+      {content}
+    </Link>
+  ) : (
+    <div className={`${panel} ${tilts[index % tilts.length]}`}>{content}</div>
   )
 }
 
@@ -259,6 +287,10 @@ export default function Home() {
                   running.
                 </p>
                 <p>
+                  Lately I&apos;ve also turned into a gym rat. I&apos;m there almost every day, because apparently
+                  carrying legacy code doesn&apos;t count as lifting.
+                </p>
+                <p>
                   By night, I trade semicolons for skewers, incinerating meat in pursuit of BBQ godhood, or I become
                   a passport-stamp addict, hoarding travel tales like rare coins.
                 </p>
@@ -285,7 +317,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {interests.map((item, i) => (
-                <Reveal key={item.title} delay={(i % 3) * 70}>
+                <Reveal key={item.title} delay={(i % 3) * 70} className={item.link ? "sm:col-span-2 lg:col-span-3" : undefined}>
                   <InterestCard item={item} index={i} />
                 </Reveal>
               ))}
