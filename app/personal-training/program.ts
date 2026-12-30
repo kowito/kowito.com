@@ -281,7 +281,7 @@ export const exercises = {
     secondaryMuscles: [],
     machine: "Leg Extension Machine",
     setup: "Recline the backrest as far as it goes, or lean back and hold the handles. Knee joint lined up with the machine's pivot, shin pad just above the ankles",
-    sets: 2,
+    sets: 3,
     reps: "10–15",
     intensity: "RIR 0–2",
     tempo: "Extend smoothly, squeeze the quads at the top for a beat, lower over 2–3 seconds",
@@ -295,6 +295,30 @@ export const exercises = {
     muscle: "Legs" as Muscle,
     weight: "50 KG",
     video: "https://www.youtube.com/watch?v=4ZDm5EbiFI8",
+  },
+
+  legCurlMon: {
+    name: "Leg Curl Machine",
+    img: "legCurl",
+    target: "Hamstrings",
+    secondaryMuscles: [],
+    machine: "Seated Leg Curl Machine",
+    altMachine: "Lying Leg Curl Machine",
+    setup: "Use the seated machine. Line the knee joints up with its pivot, thigh pad clamped tight, sit tall so the hamstrings start stretched",
+    sets: 3,
+    reps: "10–15",
+    intensity: "RIR 1–2",
+    tempo: "Curl hard, squeeze at full contraction, control the return — never let the weight drop",
+    rest: "90–120 sec",
+    cues: [
+      "The first of three hamstring sessions a week: three sets here, four on Wednesday, three on Saturday",
+      "Stop 1–2 reps short of failure so Wednesday's four sets stay good",
+      "Feet flexed toward the shins",
+      "Hips stay down; don't let the lower back lift off the pad"
+    ],
+    muscle: "Legs" as Muscle,
+    weight: "50 KG",
+    video: "https://www.youtube.com/watch?v=Orxowest56U",
   },
 
   // ── Wednesday · Upper Body + Hamstrings ──
@@ -427,7 +451,7 @@ export const exercises = {
     tempo: "Curl hard, squeeze at full contraction, control the return — never let the weight drop",
     rest: "90–120 sec",
     cues: [
-      "The first hamstring exposure of the week",
+      "The second of three hamstring sessions, and the one with the most sets",
       "Control the return instead of letting the stack fall",
       "Feet flexed toward the shins",
       "Hips stay down; don't let the lower back lift off the pad"
@@ -593,7 +617,7 @@ export const exercises = {
     tempo: "Curl hard, squeeze at full contraction, lower over 2–3 seconds",
     rest: "90–120 sec",
     cues: [
-      "The heavier of the two weekly hamstring sessions",
+      "The heaviest of the three weekly hamstring sessions",
       "Feet flexed toward the shins",
       "Hips stay down; don't let the lower back lift off the pad",
       "Balances the quad-dominant pressing and protects the knees"
@@ -643,7 +667,7 @@ export const exercises = {
       "Feet planted on the edge; if they start to slide, re-set before the next rep — the sled is heavy",
       "Knees stay straight; only the ankles move, the quads don't help",
       "Pause in the stretch at the bottom — calves need the stretch more than the load",
-      "Twice a week now (Thursday and Saturday): 6 sets grew calves less than 12 in a trial, so 3 was too few"
+      "Three times a week now (Tuesday, Thursday and Saturday), 9 sets in all: 12 sets a week grew calves more than 6 in a trial"
     ],
     muscle: "Legs" as Muscle,
     weight: "300 KG",
@@ -790,7 +814,7 @@ const warmupLower = [
   exercises.deadBug,
 ] as const
 
-/** Tuesday: the arms & delts block on its own. */
+/** Tuesday's arms & delts block; the calf raises follow it. */
 const armsBlock = [
   exercises.armsLateralRaise,
   exercises.cableCurl,
@@ -838,18 +862,20 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
       exercises.dumbbellLateralRaiseMon,
       exercises.tricepsPressMachine,
       exercises.legExtensionMon,
+      exercises.legCurlMon,
       exercises.cableCurl,
     ],
   },
   tuesday: {
     eyebrow: "Tuesday",
-    title: "Arms & Delts + Recovery",
+    title: "Arms, Delts & Calves + Recovery",
     color: INK.purple,
     warmup: [],
-    work: armsBlock,
+    work: [...armsBlock, exercises.legPressCalfRaise],
+    safety: "On the leg press calf raise, keep the balls of your feet planted on the platform edge and the safety handles within reach.",
     recovery: {
-      note: "Only the 20-minute arms & delts block below, then the incline walk — everything else rests. Keep every set 1–2 reps short of failure so it doesn't cost Wednesday's session. Then walking, mobility, food and sleep.",
-      short: "Arms & delts (~20 min), then the incline walk. Everything else rests.",
+      note: "Only the arms & delts block and three sets of calf raises below, about 30 minutes in all, then the incline walk — everything else rests. Keep every set 1–2 reps short of failure so it doesn't cost Wednesday's session. Then walking, mobility, food and sleep.",
+      short: "Arms & delts, then calf raises (~30 min), then the incline walk. Everything else rests.",
     },
     cardio: "20–30 min incline walk on the treadmill: a pace you can still talk at, effort 3–4 out of 10. No holding the rails.",
   },

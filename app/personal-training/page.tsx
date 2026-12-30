@@ -58,7 +58,7 @@ const evidence = [
   { change: "Incline at about 30°", finding: "Upper-chest activity peaks near 30°; past 45° the front delts take over. Incline pressing grew the upper chest more than flat.", sources: [{ label: "Rodríguez-Ridao 2020", href: "https://pubmed.ncbi.nlm.nih.gov/33049982/" }, { label: "Chaves 2020", href: "https://pubmed.ncbi.nlm.nih.gov/32922646/" }] },
   { change: "Seated leg curls", finding: "Seated curls grew the hamstrings 14% versus 9% for lying curls (MRI).", sources: [{ label: "Maeo 2021", href: "https://pubmed.ncbi.nlm.nih.gov/33009197/" }] },
   { change: "Leg extensions, seat reclined", finding: "The leg press barely grew the rectus femoris (+1%) while leg extensions grew it 13%. Reclining the seat grew it more.", sources: [{ label: "Kinoshita 2026", href: "https://pubmed.ncbi.nlm.nih.gov/41630124/" }, { label: "Larsen 2025", href: "https://pubmed.ncbi.nlm.nih.gov/39699974/" }] },
-  { change: "Calves twice a week, knees straight", finding: "Straight-knee raises grew the calves about 10% versus 1% seated, and 12 sets a week beat 6.", sources: [{ label: "Kinoshita 2023", href: "https://pubmed.ncbi.nlm.nih.gov/38156065/" }, { label: "Kassiano 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38684187/" }] },
+  { change: "Calves three times a week, knees straight", finding: "Straight-knee raises grew the calves about 10% versus 1% seated, and 12 sets a week beat 6.", sources: [{ label: "Kinoshita 2023", href: "https://pubmed.ncbi.nlm.nih.gov/38156065/" }, { label: "Kassiano 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38684187/" }] },
   { change: "At least 90 s rest on isolation", finding: "Resting longer than 60 s grew slightly more muscle, with no clear gain past 90 s.", sources: [{ label: "Singer 2024", href: "https://pubmed.ncbi.nlm.nih.gov/39205815/" }] },
   { change: "Last isolation set to failure", finding: "Growth rises as sets end closer to failure, and lifters underestimate the reps they have left by about one.", sources: [{ label: "Robinson 2024", href: "https://pubmed.ncbi.nlm.nih.gov/38970765/" }, { label: "Halperin 2022", href: "https://pubmed.ncbi.nlm.nih.gov/34542869/" }] },
   { change: "Easy incline walk, twice a week", finding: "Adding cardio to lifting didn't reduce muscle growth overall. Interference showed up mainly with frequent, long or running-based cardio. Walking wasn't tested directly, but a short, easy walk is lower-impact than anything that was.", sources: [{ label: "Schumann 2022", href: "https://pubmed.ncbi.nlm.nih.gov/34757594/" }, { label: "Wilson 2012", href: "https://pubmed.ncbi.nlm.nih.gov/22002517/" }] },
@@ -98,9 +98,9 @@ const weeklyVolume = [
   { muscle: "Front Delts", direct: 0, days: "—", bar: 0, indirect: "all 7 incline press sets" },
   { muscle: "Biceps", direct: 15, days: "Mon – Fri", bar: 15, hero: true, indirect: "plus all the pulling" },
   { muscle: "Triceps", direct: 15, days: "Mon – Fri", bar: 15, hero: true, indirect: "plus all the pressing" },
-  { muscle: "Quadriceps", direct: 9, days: "Mon · Sat", bar: 9 },
-  { muscle: "Hamstrings", direct: 7, days: "Wed · Sat", bar: 7 },
-  { muscle: "Calves", direct: 6, days: "Thu · Sat", bar: 6 },
+  { muscle: "Quadriceps", direct: 10, days: "Mon · Sat", bar: 10 },
+  { muscle: "Hamstrings", direct: 10, days: "Mon · Wed · Sat", bar: 10 },
+  { muscle: "Calves", direct: 9, days: "Tue · Thu · Sat", bar: 9 },
   { muscle: "Glutes", direct: 0, days: "—", bar: 0, indirect: "the high-foot leg press on Saturday" },
 ]
 
@@ -1112,7 +1112,7 @@ export default function PersonalTrainingPage() {
                   ACSM&rsquo;s 2026 position stand
                 </a>{" "}
                 links more growth to 10 or more sets per muscle group a week, with gains levelling off around 18–20. Chest, back, side
-                delts and arms all get at least 10. Legs sit below 10 on purpose while cutting, with upper body the priority.
+                delts, arms, quads and hamstrings all get at least 10, and calves get 9.
               </p>
               <Panel className="divide-y-2 divide-black">
                 {weeklyVolume.map(({ muscle, direct, days, bar, hero, indirect }) => (
