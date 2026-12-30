@@ -821,6 +821,9 @@ const armsBlock = [
   exercises.armsOverheadExtension,
 ] as const
 
+/** Tuesday and Thursday: the same calf raise, stopped short of failure like everything else on those days. */
+const calfRaiseMidweek = { ...exercises.legPressCalfRaise, intensity: "RIR 1–2" } as const
+
 export type DayKey = "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday"
 
 export type DayProgram = {
@@ -871,7 +874,7 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
     title: "Arms, Delts & Calves + Recovery",
     color: INK.purple,
     warmup: [],
-    work: [...armsBlock, exercises.legPressCalfRaise],
+    work: [...armsBlock, calfRaiseMidweek],
     safety: "On the leg press calf raise, keep the balls of your feet planted on the platform edge and the safety handles within reach.",
     recovery: {
       note: "Only the arms & delts block and three sets of calf raises below, about 30 minutes in all, then the incline walk — everything else rests. Keep every set 1–2 reps short of failure so it doesn't cost Wednesday's session. Then walking, mobility, food and sleep.",
@@ -907,7 +910,7 @@ export const dayPrograms: Record<DayKey, DayProgram> = {
       exercises.armsLateralRaise,
       exercises.preacherCurl,
       exercises.armsOverheadExtension,
-      exercises.legPressCalfRaise,
+      calfRaiseMidweek,
     ],
   },
   friday: {

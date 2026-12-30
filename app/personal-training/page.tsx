@@ -1147,7 +1147,7 @@ export default function PersonalTrainingPage() {
               </Reveal>
               <p className={sectionIntro}>
                 3 sets each of side delts, biceps and triceps Monday to Friday, 1–2 reps short of failure: at the end of Monday,
-                Wednesday and Friday, a 20-minute session on Tuesday, and with the upper-chest fly on Thursday. Saturday&rsquo;s leg day
+                Wednesday and Friday, a short session with calf raises on Tuesday, and with the upper-chest fly on Thursday. Saturday&rsquo;s leg day
                 and Sunday have no arm work, so elbows and shoulders get two days off in a row. Biceps and triceps go from 2 to 15 direct
                 sets a week, side delts from 9 to 15.
               </p>
