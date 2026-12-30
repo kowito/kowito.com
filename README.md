@@ -67,6 +67,15 @@ pnpm og books    # only cards whose path contains "books"
 - **Needs** Chrome installed (or `CHROME_PATH`) and a connection, for the fonts.
 - **Titles and descriptions** in previews come from each page's `metadata`; the shared fields are in `lib/open-graph.ts`.
 
+## Exercise demos
+
+Each exercise on `/personal-training` shows start and end stills of a 3D model, and plays the movement live in 3D on tap. They come from [TalktoFit 3D Exercises](https://github.com/cihataykas/talktofit-3d-exercises) (MIT), with gym machines from [gym3d](https://github.com/devteamdrew/gym3d) (MIT).
+
+- **Choosing a demo:** set `clip` on the exercise in `app/personal-training/program.ts` to an id from [their catalogue](https://github.com/cihataykas/talktofit-3d-exercises/blob/main/data/catalog.json), then run `pnpm exercises`. It downloads just the files the program uses into `public/exercises-3d`, writes `clips.json` and draws the stills with Chrome. Everything in that folder is replaced on each run.
+- **Code:** the player is copied into `lib/exercise-player` (our changes are marked "kowito.com"), and the card is `app/personal-training/exercise-demo.tsx`. three.js and the 3D files load only when a demo is opened.
+- **Updating:** change `COMMIT` in `scripts/exercises-3d.mjs` and copy `web/src/player` from the same commit.
+- **Without a 3D match**, an exercise uses photos from `public/exercises` through `img`.
+
 ## Safe
 
 `/safe` is a whole Safe{Wallet}-style app on one static page. The Safe and the tab live in the query string, e.g. `/safe?safe=eth:0x…&tab=activity`.

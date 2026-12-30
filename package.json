@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "prices": "node scripts/fetch-apple-prices.mjs",
     "og": "node scripts/og/render.mjs",
+    "exercises": "node scripts/exercises-3d.mjs",
     "test": "vitest run"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "remark-gfm": "^4.0.1",
     "tailwind-merge": "^2.6.1",
     "tailwindcss-animate": "^1.0.7",
+    "three": "0.188.0",
     "viem": "2.57.14",
     "wagmi": "3.7.9"
   },
@@ -41,6 +43,7 @@
     "@types/node": "^22.19.19",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "0.188.0",
     "esbuild": "0.28.2",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.2.4",

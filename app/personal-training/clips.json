@@ -1,0 +1,541 @@
+{
+  "broomstick-pass-throughs": {
+    "shares": [
+      0.8,
+      0.7,
+      0.4,
+      0.4
+    ],
+    "mistakes": [
+      {
+        "id": "arch",
+        "label": "Lower back arches",
+        "region": "back"
+      },
+      {
+        "id": "neck",
+        "label": "Head drops forward",
+        "region": "neck"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "cable-bar-curl": {
+    "shares": [
+      1,
+      0.5
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Body swings to help",
+        "region": "back"
+      },
+      {
+        "id": "drift",
+        "label": "Elbows drift forward",
+        "region": "elbows"
+      },
+      {
+        "id": "wrists",
+        "label": "Wrists bend back",
+        "region": "wrists"
+      }
+    ]
+  },
+  "cable-low-single-arm-lateral-raise": {
+    "shares": [
+      1,
+      0.4,
+      0.4
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Body swings to help",
+        "region": "back"
+      },
+      {
+        "id": "high",
+        "label": "Arms go too high",
+        "region": "shoulders"
+      },
+      {
+        "id": "bent",
+        "label": "Elbows bend too much",
+        "region": "elbows"
+      }
+    ]
+  },
+  "cable-low-to-high-fly": {
+    "shares": [
+      0.9,
+      0.8
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend into a press",
+        "region": "elbows"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "cable-rope-overhead-tricep-extension": {
+    "shares": [
+      1
+    ],
+    "mistakes": [
+      {
+        "id": "wide",
+        "label": "Elbows flare out",
+        "region": "elbows"
+      },
+      {
+        "id": "arch",
+        "label": "Lower back arches",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Arms do not straighten",
+        "region": "elbows"
+      }
+    ]
+  },
+  "cable-rope-pullover": {
+    "shares": [
+      1,
+      0.4,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend, it becomes a pushdown",
+        "region": "elbows"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "swing",
+        "label": "Body swings to help",
+        "region": "back"
+      }
+    ]
+  },
+  "cable-rope-pushdown": {
+    "shares": [
+      1,
+      0.25
+    ],
+    "mistakes": [
+      {
+        "id": "drift",
+        "label": "Elbows drift forward",
+        "region": "elbows"
+      },
+      {
+        "id": "lean",
+        "label": "Leaning on the weight",
+        "region": "torso"
+      },
+      {
+        "id": "half",
+        "label": "Arms do not straighten",
+        "region": "elbows"
+      }
+    ]
+  },
+  "calf-press": {
+    "shares": [
+      1
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Only half of the way",
+        "region": "feet"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "dead-bug": {
+    "shares": [
+      1,
+      0.5,
+      0.2
+    ],
+    "mistakes": [
+      {
+        "id": "arch",
+        "label": "Lower back lifts off the floor",
+        "region": "back"
+      },
+      {
+        "id": "neck",
+        "label": "Chin is pulled to the chest",
+        "region": "neck"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "dumbbell-incline-bench-press": {
+    "shares": [
+      0.9,
+      0.8,
+      0.6
+    ],
+    "mistakes": [
+      {
+        "id": "flare",
+        "label": "Elbows flare out",
+        "region": "elbows"
+      },
+      {
+        "id": "half",
+        "label": "Only half of the way down",
+        "region": "chest"
+      }
+    ]
+  },
+  "dumbbell-lateral-raise": {
+    "shares": [
+      1,
+      0.4,
+      0.4
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Body swings to help",
+        "region": "back"
+      },
+      {
+        "id": "high",
+        "label": "Arms go too high",
+        "region": "shoulders"
+      },
+      {
+        "id": "bent",
+        "label": "Elbows bend too much",
+        "region": "elbows"
+      }
+    ]
+  },
+  "glute-bridge": {
+    "shares": [
+      1,
+      0.7,
+      0.3,
+      0.3
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Hips stop too low",
+        "region": "hips"
+      },
+      {
+        "id": "arch",
+        "label": "Lower back arches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "machine-leg-extension": {
+    "shares": [
+      1
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Knees do not straighten",
+        "region": "knees"
+      },
+      {
+        "id": "lift",
+        "label": "Back leaves the pad",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "machine-leg-press": {
+    "shares": [
+      1,
+      0.8,
+      0.4,
+      0.35
+    ],
+    "mistakes": [
+      {
+        "id": "knees",
+        "label": "Knees cave in",
+        "region": "knees"
+      },
+      {
+        "id": "half",
+        "label": "Only half of the way down",
+        "region": "knees"
+      }
+    ]
+  },
+  "machine-neutral-row": {
+    "shares": [
+      1,
+      0.9,
+      0.6,
+      0.6,
+      0.5,
+      0.4
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Elbows stop too early",
+        "region": "elbows"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ]
+  },
+  "machine-pec-fly": {
+    "shares": [
+      1,
+      0.5
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend into a press",
+        "region": "elbows"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "machine-preacher-curl": {
+    "shares": [
+      1,
+      0.5
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Only half of the way",
+        "region": "elbows"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "machine-seated-cable-row": {
+    "shares": [
+      1,
+      0.9,
+      0.6,
+      0.6,
+      0.5,
+      0.4
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Leaning far back",
+        "region": "back"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ]
+  },
+  "neutral-grip-lat-pulldown": {
+    "shares": [
+      1,
+      0.7,
+      0.8,
+      0.4
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Leaning far back",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Hands stop too high",
+        "region": "elbows"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ]
+  },
+  "open-book-rotation": {
+    "shares": [
+      1,
+      0.6,
+      0.5
+    ],
+    "mistakes": [
+      {
+        "id": "hips",
+        "label": "Hips roll back with the chest",
+        "region": "hips"
+      },
+      {
+        "id": "half",
+        "label": "Not far enough",
+        "region": "torso"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "reverse-pec-deck": {
+    "shares": [
+      1,
+      0.7,
+      0.4
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend into a press",
+        "region": "elbows"
+      },
+      {
+        "id": "far",
+        "label": "Arms go too far back",
+        "region": "shoulders"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "seated-leg-curl": {
+    "shares": [
+      1,
+      0.3
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Only half of the way",
+        "region": "knees"
+      },
+      {
+        "id": "lean",
+        "label": "Body leans forward to help",
+        "region": "torso"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ]
+  },
+  "wide-grip-lat-pulldown": {
+    "shares": [
+      1,
+      0.9,
+      0.5,
+      0.5,
+      0.3
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Leaning far back",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Bar stops too high",
+        "region": "elbows"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ]
+  }
+}

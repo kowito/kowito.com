@@ -26,10 +26,12 @@ export type Exercise = {
   secondaryMuscles?: readonly string[]
   weight?: string
   video?: string
-  /** Folder under /public/exercises containing 0.jpg (start) and 1.jpg (end). */
+  /** 3D demo: an id from the TalktoFit 3D Exercises catalogue. Run `pnpm exercises` after changing one. */
+  clip?: string
+  /** For exercises without a 3D demo: folder under /public/exercises with 0.jpg (start) and 1.jpg (end). */
   img?: string
-  /** Shown under the photos when the stock demo is a close variant, not this exact machine. */
-  imgNote?: string
+  /** Shown under the demo when it is a close variant, not this exact setup. */
+  demoNote?: string
   /** Highlighted caveat — e.g. a set that is optional when fatigue is high. */
   note?: string
 }
@@ -39,8 +41,8 @@ export type Exercise = {
 export const exercises = {
   thoracicOpener: {
     name: "Thoracic Rotation (Open Book)",
-    img: "thoracicOpener",
-    imgNote: "Photo shows the seated-twist version — same rotation, do it side-lying if you have a mat",
+    clip: "open-book-rotation",
+    demoNote: "Go further than shown: open the arm all the way to the floor behind you",
     target: "Thoracic Spine",
     secondaryMuscles: ["Chest", "Obliques"],
     machine: "Mat / Chair",
@@ -60,7 +62,8 @@ export const exercises = {
   },
   shoulderMobility: {
     name: "Shoulder Pass-Throughs + Wall Slides",
-    img: "shoulderMobility",
+    clip: "broomstick-pass-throughs",
+    demoNote: "Shows the pass-throughs; the wall slides are described below",
     target: "Shoulders",
     secondaryMuscles: ["Upper Back", "Rotator Cuff"],
     machine: "Resistance Band / Broomstick + Wall",
@@ -120,7 +123,7 @@ export const exercises = {
   },
   gluteBridge: {
     name: "Glute Bridge",
-    img: "gluteBridge",
+    clip: "glute-bridge",
     target: "Glutes",
     secondaryMuscles: ["Hamstrings", "Core"],
     machine: "Bodyweight / Mat",
@@ -140,7 +143,7 @@ export const exercises = {
   },
   deadBug: {
     name: "Dead Bug",
-    img: "deadBug",
+    clip: "dead-bug",
     target: "Core",
     secondaryMuscles: ["Hip Flexors", "Lower Back"],
     machine: "Bodyweight / Mat",
@@ -162,7 +165,7 @@ export const exercises = {
   // ── Monday · Chest, Shoulders, Triceps + Light Legs ──
   inclineChestPress: {
     name: "Low-Incline Dumbbell Press",
-    img: "inclineChestPress",
+    clip: "dumbbell-incline-bench-press",
     target: "Upper Chest",
     secondaryMuscles: ["Front Delts", "Triceps"],
     machine: "Dumbbell + Adjustable Bench",
@@ -184,7 +187,7 @@ export const exercises = {
   },
   pecDeck: {
     name: "Pec Deck / Chest Fly",
-    img: "pecDeck",
+    clip: "machine-pec-fly",
     target: "Chest",
     secondaryMuscles: ["Front Delts"],
     machine: "Pec Deck / Chest Fly Machine",
@@ -207,7 +210,7 @@ export const exercises = {
   },
   latPulldownMon: {
     name: "Wide-Grip Lat Pulldown",
-    img: "latPulldown",
+    clip: "wide-grip-lat-pulldown",
     target: "Lats",
     secondaryMuscles: ["Biceps", "Upper Back"],
     machine: "Lat Pulldown Machine",
@@ -230,7 +233,7 @@ export const exercises = {
   },
   dumbbellLateralRaiseMon: {
     name: "Dumbbell Lateral Raise",
-    img: "dumbbellLateralRaise",
+    clip: "dumbbell-lateral-raise",
     target: "Side Delts",
     secondaryMuscles: [],
     machine: "Dumbbells",
@@ -253,7 +256,7 @@ export const exercises = {
   },
   tricepsPressMachine: {
     name: "Overhead Cable Triceps Extension",
-    img: "tricepsPressMachine",
+    clip: "cable-rope-overhead-tricep-extension",
     target: "Triceps",
     secondaryMuscles: [],
     machine: "Cable Machine",
@@ -276,7 +279,8 @@ export const exercises = {
   },
   legExtensionMon: {
     name: "Leg Extension Machine",
-    img: "legExtension",
+    clip: "machine-leg-extension",
+    demoNote: "Recline the backrest further than shown, as described below",
     target: "Quads",
     secondaryMuscles: [],
     machine: "Leg Extension Machine",
@@ -299,7 +303,7 @@ export const exercises = {
 
   legCurlMon: {
     name: "Leg Curl Machine",
-    img: "legCurl",
+    clip: "seated-leg-curl",
     target: "Hamstrings",
     secondaryMuscles: [],
     machine: "Seated Leg Curl Machine",
@@ -324,7 +328,7 @@ export const exercises = {
   // ── Wednesday · Upper Body + Hamstrings ──
   inclineChestPressWed: {
     name: "Low-Incline Dumbbell Press",
-    img: "inclineChestPress",
+    clip: "dumbbell-incline-bench-press",
     target: "Upper Chest",
     secondaryMuscles: ["Front Delts", "Triceps"],
     machine: "Dumbbell + Adjustable Bench",
@@ -346,7 +350,7 @@ export const exercises = {
   },
   seatedRowMachineWed: {
     name: "Seated Row Machine",
-    img: "seatedRowMachine",
+    clip: "machine-neutral-row",
     target: "Upper Back",
     secondaryMuscles: ["Lats", "Biceps"],
     machine: "Seated Row Machine",
@@ -369,8 +373,8 @@ export const exercises = {
   },
   cableLateralRaiseWed: {
     name: "Cable Lateral Raise",
-    img: "cableLateralRaise",
-    imgNote: "Photo shows the seated two-cable version — stand for the single-arm version described below",
+    clip: "cable-low-single-arm-lateral-raise",
+    demoNote: "Shows the cable in front of the body; run it behind your thigh, as described below",
     target: "Side Delts",
     secondaryMuscles: [],
     machine: "Cable Crossover (single low pulley)",
@@ -393,7 +397,7 @@ export const exercises = {
   },
   preacherCurl: {
     name: "Preacher Curl",
-    img: "preacherCurl",
+    clip: "machine-preacher-curl",
     target: "Biceps",
     secondaryMuscles: ["Forearms"],
     machine: "Machine Preacher Curl",
@@ -416,7 +420,7 @@ export const exercises = {
   },
   reversePecDeck: {
     name: "Reverse Pec Deck",
-    img: "reversePecDeck",
+    clip: "reverse-pec-deck",
     target: "Rear Delts",
     secondaryMuscles: ["Upper Back", "Rhomboids"],
     machine: "Reverse Pec Deck Machine",
@@ -439,7 +443,7 @@ export const exercises = {
   },
   legCurlWed: {
     name: "Leg Curl Machine",
-    img: "legCurl",
+    clip: "seated-leg-curl",
     target: "Hamstrings",
     secondaryMuscles: [],
     machine: "Seated Leg Curl Machine",
@@ -465,8 +469,7 @@ export const exercises = {
   // ── Friday · Heavy Back + Delts (trainer) ──
   neutralGripLatPulldown: {
     name: "Neutral-Grip Lat Pulldown",
-    img: "neutralGripLatPulldown",
-    imgNote: "Photo shows the close V-bar version — use a shoulder-width neutral handle and keep the torso closer to upright",
+    clip: "neutral-grip-lat-pulldown",
     target: "Lats",
     secondaryMuscles: ["Biceps", "Upper Back"],
     machine: "Lat Pulldown Machine (neutral-grip handle)",
@@ -489,7 +492,7 @@ export const exercises = {
   },
   seatedCableRow: {
     name: "Seated Cable Row",
-    img: "seatedCableRow",
+    clip: "machine-seated-cable-row",
     target: "Upper Back",
     secondaryMuscles: ["Lats", "Rhomboids"],
     machine: "Seated Cable Row",
@@ -512,7 +515,7 @@ export const exercises = {
   },
   cablePullover: {
     name: "Cable Pullover",
-    img: "machinePullover",
+    clip: "cable-rope-pullover",
     target: "Lats",
     secondaryMuscles: ["Triceps", "Rear Delts"],
     machine: "Cable Machine (high pulley, rope or straight bar)",
@@ -535,7 +538,7 @@ export const exercises = {
   },
   dumbbellLateralRaiseFri: {
     name: "Dumbbell Lateral Raise",
-    img: "dumbbellLateralRaise",
+    clip: "dumbbell-lateral-raise",
     target: "Side Delts",
     secondaryMuscles: [],
     machine: "Dumbbells",
@@ -560,7 +563,8 @@ export const exercises = {
   // ── Saturday · Legs (trainer) ──
   legPressHighFeet: {
     name: "45-Degree Leg Press — High Foot Placement",
-    img: "legPress",
+    clip: "machine-leg-press",
+    demoNote: "Shows a middle foot position; put your feet high on the platform for this one",
     target: "Quads & Glutes",
     secondaryMuscles: ["Hamstrings", "Adductors"],
     machine: "45-Degree Leg Press",
@@ -582,7 +586,8 @@ export const exercises = {
   },
   legPressLowFeet: {
     name: "45-Degree Leg Press — Medium/Low Foot Placement",
-    img: "legPress",
+    clip: "machine-leg-press",
+    demoNote: "Shows a middle foot position; put your feet lower on the platform for this one",
     target: "Quads",
     secondaryMuscles: ["Glutes"],
     machine: "45-Degree Leg Press",
@@ -605,7 +610,7 @@ export const exercises = {
   },
   legCurl: {
     name: "Leg Curl Machine",
-    img: "legCurl",
+    clip: "seated-leg-curl",
     target: "Hamstrings",
     secondaryMuscles: [],
     machine: "Seated Leg Curl Machine",
@@ -628,7 +633,8 @@ export const exercises = {
   },
   legExtension: {
     name: "Leg Extension Machine",
-    img: "legExtension",
+    clip: "machine-leg-extension",
+    demoNote: "Recline the backrest further than shown, as described below",
     target: "Quads",
     secondaryMuscles: [],
     machine: "Leg Extension Machine",
@@ -650,8 +656,7 @@ export const exercises = {
   },
   legPressCalfRaise: {
     name: "Leg Press Calf Raise",
-    img: "calfRaise",
-    imgNote: "Photo shows a standing calf raise machine — same movement, pressing the leg press sled with straight legs",
+    clip: "calf-press",
     target: "Calves",
     secondaryMuscles: [],
     machine: "45-Degree Leg Press",
@@ -674,7 +679,7 @@ export const exercises = {
   },
   inclineCableFlyThu: {
     name: "Low-to-High Cable Fly",
-    img: "inclineCableFly",
+    clip: "cable-low-to-high-fly",
     target: "Upper Chest",
     secondaryMuscles: ["Front Delts"],
     machine: "Cable Crossover (both pulleys set low)",
@@ -702,7 +707,7 @@ export const exercises = {
   // Mon / Wed / Fri, a short session on Tuesday, and with the chest fly on Thursday.
   armsLateralRaise: {
     name: "Dumbbell Lateral Raise",
-    img: "dumbbellLateralRaise",
+    clip: "dumbbell-lateral-raise",
     target: "Side Delts",
     secondaryMuscles: [],
     machine: "Dumbbells",
@@ -725,7 +730,7 @@ export const exercises = {
   },
   cableCurl: {
     name: "Cable Curl",
-    img: "bicepsCurl",
+    clip: "cable-bar-curl",
     target: "Biceps",
     secondaryMuscles: ["Forearms"],
     machine: "Cable Machine (low pulley, straight or EZ bar)",
@@ -748,7 +753,8 @@ export const exercises = {
   },
   armsOverheadExtension: {
     name: "Overhead Cable Triceps Extension",
-    img: "tricepsPressMachine",
+    clip: "cable-rope-overhead-tricep-extension",
+    demoNote: "Shows the pulley at head height; set it low behind you, as described below",
     target: "Triceps",
     secondaryMuscles: [],
     machine: "Cable Machine (rope, pulley set low behind you)",
@@ -771,7 +777,7 @@ export const exercises = {
   },
   tricepsPushdown: {
     name: "Cable Triceps Pushdown",
-    img: "tricepsPushdown",
+    clip: "cable-rope-pushdown",
     target: "Triceps",
     secondaryMuscles: [],
     machine: "Cable Machine (high pulley, rope or bar)",

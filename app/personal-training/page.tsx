@@ -22,6 +22,7 @@ import {
 } from "@/components/comic"
 import { Reveal } from "@/components/comic-motion"
 import { AlertTriangle, Check, ChevronRight, Dumbbell, Footprints, Heart, Moon, NotebookPen, Play, RotateCcw, Target, Utensils } from "lucide-react"
+import { ExerciseDemo } from "./exercise-demo"
 import { dayKeys, dayPrograms, type DayKey, type DayProgram, type Exercise } from "./program"
 
 /** Shared targets for every Zone 2 session — effort-based, not a fixed treadmill prescription. */
@@ -430,8 +431,9 @@ function ExerciseRow({
 
   return (
     <div className={compact ? "px-3 py-4" : "p-4"}>
-      {/* Demo photos: start & end position */}
-      {ex.img && (
+      {/* Demo: 3D where there is one, else start & end photos */}
+      {ex.clip && <ExerciseDemo id={ex.clip} name={ex.name} note={ex.demoNote} compact={compact} />}
+      {!ex.clip && ex.img && (
         <div className={`mb-4 grid grid-cols-2 gap-3 ${compact ? "max-w-xs" : ""}`}>
           {[0, 1].map((n) => (
             <div key={n} className={`relative aspect-[3/2] overflow-hidden bg-white ${ink} ${n === 0 ? "-rotate-1" : "rotate-1"}`}>
@@ -451,7 +453,7 @@ function ExerciseRow({
               </span>
             </div>
           ))}
-          {ex.imgNote && <p className="col-span-2 text-[11px] italic leading-relaxed text-black/60">{ex.imgNote}</p>}
+          {ex.demoNote && <p className="col-span-2 text-[11px] italic leading-relaxed text-black/60">{ex.demoNote}</p>}
         </div>
       )}
 
@@ -1320,7 +1322,30 @@ export default function PersonalTrainingPage() {
             ExerciseDB
           </a>
           {" · "}
-          Exercise photos from{" "}
+          3D demos from{" "}
+          <a
+            href="https://github.com/cihataykas/talktofit-3d-exercises"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-black underline underline-offset-2 hover:text-[#E5221A]"
+          >
+            TalktoFit 3D Exercises
+          </a>{" "}
+          with machines from{" "}
+          <a
+            href="https://github.com/devteamdrew/gym3d"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-black underline underline-offset-2 hover:text-[#E5221A]"
+          >
+            gym3d
+          </a>{" "}
+          (
+          <a href="/exercises-3d/LICENSE.txt" className="underline underline-offset-2">
+            MIT
+          </a>
+          ){" · "}
+          Stretch photos from{" "}
           <a
             href="https://github.com/yuhonas/free-exercise-db"
             target="_blank"
